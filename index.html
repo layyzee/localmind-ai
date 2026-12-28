@@ -1,0 +1,2338 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYjZlNjMiLz4KICA8ZyBzdHJva2U9IiNlYWZmZmIiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPgogICAgPHBhdGggZD0iTTIyIDE0djZNMzIgMTR2Nk00MiAxNHY2TTIyIDQ0djZNMzIgNDR2Nk00MiA0NHY2Ii8+CiAgICA8cGF0aCBkPSJNMTQgMjJoNk0xNCAzMmg2TTE0IDQyaDZNNDQgMjJoNk00NCAzMmg2TTQ0IDQyaDYiLz4KICAgIDxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNSIvPgogIDwvZz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI0LjYiIGZpbGw9IiNlYWZmZmIiLz4KICA8Y2lyY2xlIGN4PSIyNS41IiBjeT0iMjUuNSIgcj0iMiIgZmlsbD0iIzdmZTNkMiIvPgogIDxjaXJjbGUgY3g9IjM4LjUiIGN5PSIzOC41IiByPSIyIiBmaWxsPSIjN2ZlM2QyIi8+Cjwvc3ZnPgo=">
+<title>LocalMind AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --surface2:#f4f6f8; --surface3:#e8edf1;
+  --ink:#151a20; --ink2:#4b5764; --ink3:#7c8896; --line:#dbe1e8; --line2:#c9d2dc;
+  --accent:#0b6e63; --accent-ink:#ffffff; --accent-soft:#e0f2ef;
+  --indigo:#4a44c6; --indigo-soft:#e9e8fb; --amber:#9a6206; --amber-soft:#fdf0d7;
+  --danger:#b3261e; --danger-soft:#fdecea; --user-bubble:#173f3a; --user-ink:#eafffb;
+  --shadow:0 18px 50px rgba(18,28,38,.16); --shadow-sm:0 4px 18px rgba(18,28,38,.10);
+  --radius:14px; --sidebar:292px; --panel:340px;
+}
+html[data-theme="dark"]{
+  --bg:#0c0f13; --surface:#141920; --surface2:#1a212b; --surface3:#232d3a;
+  --ink:#eef2f7; --ink2:#c2ccd8; --ink3:#9fb0c2; --line:#26303d; --line2:#354353;
+  --accent:#2bb7a4; --accent-ink:#06231f; --accent-soft:#12332f;
+  --indigo:#a5a0ff; --indigo-soft:#262447; --amber:#f2c063; --amber-soft:#3a2d10;
+  --danger:#ff9d97; --danger-soft:#3d1a17; --user-bubble:#14524a; --user-ink:#eafffb;
+  --shadow:0 18px 50px rgba(0,0,0,.5); --shadow-sm:0 4px 18px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+::placeholder{color:var(--ink3)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+svg.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.ic.sm{width:15px;height:15px}
+
+/* ---------- Entry gate ---------- */
+#gate{min-height:100dvh;display:grid;grid-template-columns:1.15fr .85fr}
+.gate-left{padding:48px clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;background:var(--surface);border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.brand-mark{width:38px;height:38px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
+.brand-mark svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
+.brand small{display:block;font-weight:500;font-size:12px;color:var(--ink3);letter-spacing:.02em}
+.gate-hero h1{font-size:clamp(30px,4.4vw,50px);line-height:1.08;letter-spacing:-.025em;margin:0 0 16px;max-width:15ch}
+.gate-hero p{color:var(--ink2);font-size:16.5px;max-width:52ch;margin:0}
+.provider-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.provider-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface2);min-width:210px;flex:1}
+.provider-card b{display:flex;align-items:center;gap:8px;font-size:14px}
+.provider-card p{font-size:13px;color:var(--ink2);margin:5px 0 0}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.dot.cloud{background:var(--indigo)} .dot.local{background:var(--accent)}
+.gate-foot{color:var(--ink3);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.gate-foot a{color:var(--ink2);font-weight:600;text-decoration:none}
+.gate-foot a:hover{color:var(--accent)}
+.gate-right{display:grid;place-items:center;padding:32px clamp(18px,4vw,48px)}
+.gate-card{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow-sm)}
+.gate-card h2{margin:0 0 6px;font-size:21px;letter-spacing:-.015em}
+.gate-card .sub{color:var(--ink2);font-size:14px;margin:0 0 20px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line2);background:var(--surface);border-radius:10px;padding:11px 12px;min-height:44px}
+.field textarea{min-height:88px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600;font-size:14px;border:1px solid transparent;transition:background .15s,border-color .15s;text-decoration:none}
+.btn.primary{background:var(--accent);color:var(--accent-ink);width:100%}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{border-color:var(--line2);background:var(--surface);color:var(--ink)}
+.btn.ghost:hover{background:var(--surface2)}
+.btn.soft{background:var(--accent-soft);color:var(--accent)}
+.btn.danger{background:var(--danger-soft);color:var(--danger)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.divider{display:flex;align-items:center;gap:12px;color:var(--ink3);font-size:12px;margin:20px 0}
+.divider::before,.divider::after{content:"";height:1px;background:var(--line);flex:1}
+.demo-limits{margin:14px 0 0;padding:12px 14px;background:var(--amber-soft);border-radius:10px;font-size:13px;color:var(--ink)}
+.demo-limits b{color:var(--amber)}
+.demo-limits ul{margin:6px 0 0;padding-left:18px;color:var(--ink2)}
+.gate-note{font-size:12.5px;color:var(--ink3);margin:16px 0 0}
+.gate-error{display:none;margin:14px 0 0;padding:11px 13px;background:var(--danger-soft);color:var(--danger);border-radius:10px;font-size:13px;font-weight:600}
+.gate-error.show{display:block}
+.sources{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--surface)}
+.sources b{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3)}
+.sources ul{margin:7px 0 0;padding-left:18px}
+.sources li{margin:3px 0;font-size:13px}
+.searching-note{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:9px}
+
+/* ---------- App frame ---------- */
+#app{display:none;height:100dvh;grid-template-columns:var(--sidebar) minmax(0,1fr)}
+#app.open{display:grid}
+#gate.hidden{display:none}
+
+/* Sidebar */
+#sidebar{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;z-index:40}
+.side-head{padding:16px 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.side-head .brand{font-size:16px}
+.side-head .brand-mark{width:32px;height:32px;border-radius:9px}
+.side-head .brand-mark svg{width:19px;height:19px}
+.icon-btn{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;color:var(--ink2);flex:none}
+.icon-btn:hover{background:var(--surface2);color:var(--ink)}
+.icon-btn.active{background:var(--accent-soft);color:var(--accent)}
+.side-actions{padding:4px 14px 10px;display:grid;gap:8px}
+.new-chat{width:100%;justify-content:flex-start;background:var(--accent);color:var(--accent-ink)}
+.new-chat:hover{filter:brightness(1.07)}
+.new-chat .kbd{margin-left:auto;opacity:.75}
+.kbd{font-family:"IBM Plex Mono",monospace;font-size:11px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--ink3);background:var(--surface2);white-space:nowrap}
+.search-box{position:relative}
+.search-box svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink3)}
+.search-box input{width:100%;border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:10px 12px 10px 36px;min-height:42px}
+.search-box input:focus{outline:2px solid var(--accent);outline-offset:0;background:var(--surface)}
+.folder-chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 14px 10px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;min-height:32px}
+.chip:hover{border-color:var(--line2);color:var(--ink)}
+.chip.on{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+#chatList{flex:1;overflow-y:auto;padding:2px 10px 12px;min-height:0}
+.list-label{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);padding:12px 8px 5px}
+.chat-item{width:100%;text-align:left;border-radius:10px;padding:9px 10px;display:block;position:relative}
+.chat-item:hover{background:var(--surface2)}
+.chat-item.active{background:var(--accent-soft)}
+.chat-item .t{font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:52px}
+.chat-item .m{font-size:12px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.chat-item .tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.tag{font-size:10.5px;font-weight:600;background:var(--surface3);color:var(--ink2);border-radius:5px;padding:1px 6px}
+.chat-tools{position:absolute;top:6px;right:6px;display:none;gap:2px}
+.chat-item:hover .chat-tools,.chat-item.active .chat-tools{display:flex}
+.chat-tools button{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;color:var(--ink3);background:var(--surface)}
+.chat-tools button:hover{color:var(--ink);background:var(--surface3)}
+.chat-tools button.pinned{color:var(--accent)}
+.empty-list{color:var(--ink3);font-size:13px;padding:14px 10px}
+.side-nav{border-top:1px solid var(--line);padding:10px}
+.side-nav button,.side-nav a{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:9px;font-size:13.5px;font-weight:500;color:var(--ink2);text-decoration:none;min-height:40px;text-align:left}
+.side-nav button:hover,.side-nav a:hover{background:var(--surface2);color:var(--ink)}
+.side-nav .kbd{margin-left:auto}
+.user-chip{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line)}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--indigo-soft);color:var(--indigo);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.user-chip .who{min-width:0;flex:1}
+.user-chip .who b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-chip .who span{font-size:12px;color:var(--ink3)}
+#scrim{display:none}
+
+/* Main column */
+#main{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bg)}
+#topbar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--line);flex-wrap:wrap}
+#menuBtn{display:none}
+.model-btn{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:11px;padding:7px 12px 7px 10px;background:var(--surface);min-height:44px;text-align:left}
+.model-btn:hover{border-color:var(--line2);background:var(--surface2)}
+.model-btn .mn{font-weight:600;font-size:13.5px;line-height:1.2}
+.model-btn .mp{font-size:11.5px;color:var(--ink3);line-height:1.2}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.badge.cloud{background:var(--indigo-soft);color:var(--indigo)}
+.badge.local{background:var(--accent-soft);color:var(--accent)}
+.badge.demo{background:var(--amber-soft);color:var(--amber)}
+.badge.neutral{background:var(--surface3);color:var(--ink2)}
+.top-spacer{flex:1}
+.toggle-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;color:var(--ink2);min-height:40px;background:var(--surface)}
+.toggle-btn:hover{color:var(--ink)}
+.toggle-btn.on{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.toggle-btn .sw{width:30px;height:17px;border-radius:999px;background:var(--surface3);position:relative;flex:none;transition:background .15s}
+.toggle-btn .sw::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s}
+.toggle-btn.on .sw{background:var(--accent)}
+.toggle-btn.on .sw::after{left:15px}
+
+#scroll{flex:1;overflow-y:auto;min-height:0}
+.thread{max-width:820px;margin:0 auto;padding:28px 20px 24px}
+.welcome{padding:6vh 0 10px}
+.welcome h1{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.02em;margin:0 0 8px;line-height:1.15}
+.welcome p{color:var(--ink2);margin:0;max-width:56ch}
+.mode-strip{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.mode-pill{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--ink2);min-height:40px}
+.mode-pill:hover{color:var(--ink);border-color:var(--line2)}
+.mode-pill.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.starter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:18px}
+.starter{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:15px;min-height:86px}
+.starter:hover{border-color:var(--accent);box-shadow:var(--shadow-sm)}
+.starter b{display:block;font-size:14px;margin-bottom:3px}
+.starter span{font-size:13px;color:var(--ink2)}
+.engine-note{margin-top:20px;font-size:13px;color:var(--ink2);background:var(--surface);border:1px dashed var(--line2);border-radius:12px;padding:12px 14px}
+
+.msg{display:flex;gap:12px;margin:0 0 22px;animation:rise .25s ease}
+@keyframes rise{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.msg{animation:none}*{transition:none!important}}
+.msg .m-av{width:32px;height:32px;border-radius:9px;flex:none;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink)}
+.msg .m-av svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
+.msg.user{justify-content:flex-end}
+.msg .body{min-width:0;max-width:100%}
+.msg.assistant .body{flex:1;padding-top:3px}
+.msg .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink3);margin-bottom:5px}
+.msg .meta b{color:var(--ink);font-size:13px}
+.bubble{background:var(--user-bubble);color:var(--user-ink);border-radius:16px 16px 5px 16px;padding:11px 15px;max-width:min(620px,88vw);white-space:pre-wrap;word-break:break-word}
+.doc-ref{display:flex;align-items:center;gap:8px;font-size:12.5px;background:rgba(255,255,255,.14);border-radius:8px;padding:6px 9px;margin-bottom:8px}
+.md{word-break:break-word}
+.md p{margin:0 0 10px}.md p:last-child{margin-bottom:0}
+.md h3,.md h4{margin:16px 0 7px;font-size:15.5px;letter-spacing:-.01em}
+.md ul,.md ol{margin:0 0 10px;padding-left:22px}
+.md li{margin:3px 0}
+.md code{font-family:"IBM Plex Mono",monospace;font-size:.88em;background:var(--surface3);border-radius:5px;padding:1px 5px}
+.md pre{background:#10161d;color:#dce6f0;border-radius:12px;padding:0;margin:0 0 12px;overflow:hidden}
+html[data-theme="dark"] .md pre{background:#0a0e13;border:1px solid var(--line)}
+.md pre .code-head{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;font-size:11.5px;color:#93a5b8;border-bottom:1px solid rgba(255,255,255,.09);font-family:"IBM Plex Mono",monospace}
+.md pre .code-head button{color:#c7d4e2;font-size:12px;font-weight:600;padding:4px 8px;border-radius:6px;min-height:30px}
+.md pre .code-head button:hover{background:rgba(255,255,255,.1)}
+.md pre code{display:block;background:none;padding:13px 15px;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.md blockquote{margin:0 0 10px;padding:2px 0 2px 14px;border-left:3px solid var(--accent);color:var(--ink2)}
+.msg-actions{display:flex;gap:2px;margin-top:7px;flex-wrap:wrap}
+.msg-actions button{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--ink3);padding:6px 9px;border-radius:7px;min-height:32px}
+.msg-actions button:hover{background:var(--surface2);color:var(--ink)}
+.typing{display:inline-flex;gap:4px;padding:6px 0}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--ink3);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+
+/* Composer */
+#composerWrap{padding:8px 16px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(transparent,var(--bg) 22%)}
+.composer{max-width:820px;margin:0 auto;background:var(--surface);border:1px solid var(--line2);border-radius:18px;box-shadow:var(--shadow-sm);padding:10px 10px 8px}
+.composer:focus-within{border-color:var(--accent)}
+.attach-row{display:none;flex-wrap:wrap;gap:7px;padding:2px 4px 8px}
+.attach-row.show{display:flex}
+.attach-chip{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:600;border-radius:9px;padding:6px 8px 6px 11px}
+.attach-chip button{width:24px;height:24px;display:grid;place-items:center;border-radius:6px;color:inherit}
+.attach-chip button:hover{background:rgba(0,0,0,.08)}
+.edit-banner{display:none;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--amber);background:var(--amber-soft);border-radius:9px;padding:7px 11px;margin:0 2px 8px}
+.edit-banner.show{display:flex}
+.edit-banner button{margin-left:auto;font-weight:700;color:inherit;padding:4px 8px;min-height:30px}
+#input{width:100%;border:none;resize:none;background:none;padding:6px 8px;font-size:15.5px;line-height:1.5;max-height:180px;min-height:44px}
+#input:focus{outline:none}
+.composer-bar{display:flex;align-items:center;gap:4px}
+.composer-bar .icon-btn{width:40px;height:40px}
+.composer-bar .icon-btn.recording{background:var(--danger-soft);color:var(--danger)}
+.meter{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:11.5px;color:var(--ink3);font-family:"IBM Plex Mono",monospace}
+.meter .track{width:74px;height:5px;border-radius:99px;background:var(--surface3);overflow:hidden}
+.meter .fill{height:100%;background:var(--accent);border-radius:99px;transition:width .2s}
+.meter .fill.hot{background:var(--danger)}
+#sendBtn{width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+#sendBtn:hover{filter:brightness(1.08)}
+#sendBtn:disabled{opacity:.4;cursor:not-allowed}
+#sendBtn.stop{background:var(--danger);color:#fff}
+.composer-hint{max-width:820px;margin:8px auto 0;text-align:center;font-size:12px;color:var(--ink3)}
+
+/* Right panel */
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(var(--panel),94vw);background:var(--surface);border-left:1px solid var(--line);z-index:60;display:none;flex-direction:column;box-shadow:var(--shadow)}
+#panel.open{display:flex;animation:slideIn .22s ease}
+@keyframes slideIn{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}
+.panel-head{display:flex;align-items:center;gap:6px;padding:14px 14px 0}
+.panel-head h2{font-size:16px;margin:0;flex:1}
+.panel-tabs{display:flex;gap:4px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panel-tabs button{padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink2);min-height:36px}
+.panel-tabs button.on{background:var(--accent-soft);color:var(--accent)}
+.panel-body{flex:1;overflow-y:auto;padding:16px;min-height:0}
+.panel-body h3{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin:20px 0 9px}
+.panel-body h3:first-child{margin-top:0}
+.mode-card{width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:8px;background:var(--surface)}
+.mode-card:hover{border-color:var(--line2)}
+.mode-card.on{border-color:var(--accent);background:var(--accent-soft)}
+.mode-card b{font-size:14px;display:flex;align-items:center;gap:8px}
+.mode-card p{margin:3px 0 0;font-size:12.5px;color:var(--ink2)}
+.template-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.template-row button{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--ink2);background:var(--surface);min-height:32px}
+.template-row button:hover{color:var(--accent);border-color:var(--accent)}
+.prompt-item,.memory-item{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px}
+.prompt-item b{font-size:13.5px}
+.prompt-item p,.memory-item p{margin:3px 0 8px;font-size:13px;color:var(--ink2)}
+.row-btns{display:flex;gap:6px;flex-wrap:wrap}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{font-size:21px;display:block;letter-spacing:-.02em}
+.stat span{font-size:12px;color:var(--ink3)}
+input[type="range"]{width:100%;accent-color:var(--accent);min-height:36px}
+.switch-row{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.switch-row .txt{flex:1}.switch-row b{font-size:14px;display:block}
+.switch-row p{margin:2px 0 0;font-size:12.5px;color:var(--ink2)}
+.note{font-size:12.5px;color:var(--ink2);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kbd-list{display:grid;gap:7px;font-size:13px;color:var(--ink2)}
+.kbd-list div{display:flex;justify-content:space-between;gap:12px;align-items:center}
+
+/* Dropdown / modal / palette */
+#modelMenu{position:fixed;z-index:70;background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:8px;width:min(380px,94vw);display:none;max-height:78dvh;overflow-y:auto}
+#modelMenu.open{display:block}
+#modelMenu .mm-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);padding:9px 10px 4px}
+.model-opt{width:100%;text-align:left;border-radius:10px;padding:10px;display:block}
+.model-opt:hover{background:var(--surface2)}
+.model-opt.on{background:var(--accent-soft)}
+.model-opt .r1{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;flex-wrap:wrap}
+.model-opt p{margin:3px 0 0;font-size:12.5px;color:var(--ink2)}
+.overlay{position:fixed;inset:0;background:rgba(10,15,20,.48);z-index:80;display:none;place-items:start center;padding:12vh 16px 16px}
+.overlay.open{display:grid}
+.modal{background:var(--surface);border-radius:17px;box-shadow:var(--shadow);width:100%;max-width:460px;padding:22px;max-height:84dvh;overflow-y:auto}
+.modal.wide{max-width:720px}
+.modal h2{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
+.modal .sub{color:var(--ink2);font-size:14px;margin:0 0 16px}
+.modal .actions{display:flex;gap:9px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.modal .actions .btn{width:auto}
+.palette{padding:0;overflow:hidden}
+.palette input{width:100%;border:none;border-bottom:1px solid var(--line);padding:16px 18px;font-size:16px;background:var(--surface);min-height:56px}
+.palette input:focus{outline:none}
+#paletteList{max-height:52dvh;overflow-y:auto;padding:8px}
+.pal-item{width:100%;text-align:left;display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:10px;font-size:14px;min-height:44px}
+.pal-item small{color:var(--ink3);margin-left:auto;font-size:12px;white-space:nowrap}
+.pal-item.sel,.pal-item:hover{background:var(--surface2)}
+#toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:11px 17px;border-radius:11px;font-size:13.5px;font-weight:600;z-index:100;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.print-sheet{background:#fff;color:#111;border-radius:12px;padding:26px;border:1px solid var(--line)}
+.print-sheet h1{font-size:20px;margin:0 0 4px}
+.print-sheet .p-meta{color:#666;font-size:12.5px;margin-bottom:18px}
+.print-sheet .p-msg{margin-bottom:16px}
+.print-sheet .p-msg b{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#555}
+.print-sheet .p-msg p{margin:4px 0 0;white-space:pre-wrap}
+
+@media (max-width:900px){
+  #gate{grid-template-columns:1fr}
+  .gate-left{border-right:none;border-bottom:1px solid var(--line);padding:26px 20px 22px;gap:24px}
+  .gate-hero h1{font-size:30px}
+  .gate-right{padding:20px 16px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #app{grid-template-columns:minmax(0,1fr)}
+  #sidebar{position:fixed;top:0;bottom:0;left:0;width:min(310px,88vw);display:none;box-shadow:var(--shadow)}
+  #sidebar.open{display:flex;animation:slideInLeft .22s ease}
+@keyframes slideInLeft{from{transform:translateX(-40px);opacity:.4}to{transform:none;opacity:1}}
+  #scrim{display:block;position:fixed;inset:0;background:rgba(10,15,20,.45);z-index:35;opacity:0;pointer-events:none;transition:opacity .2s}
+  #scrim.show{opacity:1;pointer-events:auto}
+  #menuBtn{display:grid}
+  .thread{padding:20px 15px 16px}
+  #topbar{padding:9px 11px;gap:6px}
+  .model-btn .mp{display:none}
+  .model-btn br{display:none}
+  #topbar{flex-wrap:nowrap}
+  #engineBadge{display:none}
+  #printBtn{display:none}
+  .model-btn{min-width:0}
+  .model-btn .mn{display:block;max-width:104px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .toggle-btn .lbl{display:none}
+  .toggle-btn{padding:8px 10px}
+  .chat-tools{display:flex}
+  .chat-tools button{width:32px;height:32px}
+  .chat-item .t{padding-right:96px}
+  .icon-btn{width:42px;height:42px}
+  .meter .track{display:none}
+  .overlay{padding-top:6vh}
+}
+
+/* ---- Polish: search-in-chat, onboarding, feedback, errors, caps ---- */
+#onboard{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--accent-soft);color:var(--ink);padding:9px 16px;font-size:13px;border-bottom:1px solid var(--line)}
+#onboard.show{display:flex}
+#onboard b{color:var(--accent)}
+#onboard .step{display:inline-flex;align-items:center;gap:6px}
+#onboard .step i{width:19px;height:19px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:11px;font-weight:700;font-style:normal;flex:none}
+#onboard button{margin-left:auto;font-weight:700;color:var(--accent);padding:6px 10px;min-height:34px;border-radius:8px}
+#onboard button:hover{background:rgba(0,0,0,.06)}
+#chatSearchBar{display:none;align-items:center;gap:8px;padding:9px 16px;background:var(--surface);border-bottom:1px solid var(--line);flex-wrap:wrap}
+#chatSearchBar.open{display:flex}
+#chatSearchBar .search-box{flex:1;min-width:180px;max-width:420px}
+#chatSearchCount{font-size:12.5px;color:var(--ink3);font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+mark.hl{background:#ffe08a;color:#3a2c00;border-radius:3px;padding:0 1px}
+html[data-theme="dark"] mark.hl{background:#8a6d1a;color:#fff3d6}
+mark.hl.current{outline:2px solid var(--accent);outline-offset:1px}
+.msg-actions button.on{background:var(--accent-soft);color:var(--accent)}
+.msg-actions button:disabled{opacity:.45;cursor:not-allowed}
+.error-box{border:1px solid var(--danger);background:var(--danger-soft);border-radius:12px;padding:13px 15px;font-size:13.5px}
+.error-box b{color:var(--danger);display:flex;align-items:center;gap:8px}
+.error-box p{margin:5px 0 10px;color:var(--ink2)}
+.cap-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.cap{font-size:10.5px;font-weight:700;letter-spacing:.02em;background:var(--surface3);color:var(--ink2);border-radius:999px;padding:2px 8px}
+.cap.priv{background:var(--accent-soft);color:var(--accent)}
+.status-dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.status-dot.demo{background:var(--amber)} .status-dot.live{background:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.status-dot.live{animation:pulse 2s infinite}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.empty-state{border:1px dashed var(--line2);border-radius:13px;padding:22px 18px;text-align:center;color:var(--ink2);font-size:13.5px;background:var(--surface)}
+.empty-state b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:4px}
+.empty-state .btn{margin-top:12px}
+.attach-chip .sz{opacity:.75;font-weight:500}
+.branch-note{font-size:11.5px;color:var(--ink3)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chip:focus-visible,.mode-pill:focus-visible,.starter:focus-visible,.chat-item:focus-visible,.model-opt:focus-visible,.pal-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}
+  .typing i{animation:none;opacity:.6}
+}
+@media (max-width:900px){
+  #onboard{padding:8px 12px;font-size:12.5px}
+  #chatSearchBar{padding:8px 11px}
+  #composerWrap{padding:6px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .composer{border-radius:16px}
+  #sendBtn{width:44px;height:44px;border-radius:13px}
+  .msg-actions button{min-height:36px;padding:7px 10px}
+  #sidebar{width:min(320px,90vw)}
+  .side-nav button,.side-nav a{min-height:44px}
+  .chat-item{padding:11px 10px}
+  #searchInChatBtn{display:grid}
+  #exportBtn{display:none}
+  .model-btn{flex:1 1 auto}
+  .model-btn .mn{max-width:150px}
+  #onboard .step:nth-of-type(3){display:none}
+  .composer-hint{font-size:11.5px;line-height:1.45}
+}
+@media print{
+  body *{visibility:hidden}
+  .print-sheet,.print-sheet *{visibility:visible}
+  .print-sheet{position:absolute;inset:0;border:none;box-shadow:none;font-size:12pt;line-height:1.6}
+  .print-sheet h1{font-size:18pt}
+  .print-sheet .p-msg{page-break-inside:avoid;border-bottom:1px solid #ddd;padding-bottom:10px}
+  a{color:#111;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ ENTRY GATE ============ -->
+<section id="gate" aria-label="LocalMind AI entry">
+  <div class="gate-left">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3v3M12 3v3M16 3v3M8 18v3M12 18v3M16 18v3M3 8h3M3 12h3M3 16h3M18 8h3M18 12h3M18 16h3"/><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></span>
+      <span>LocalMind AI<small>Chat workspace by Balaji Palani</small></span>
+    </div>
+    <div class="gate-hero">
+      <h1>Cloud speed when you want it. Local privacy when you need it.</h1>
+      <p>One workspace for Groq cloud models and Ollama models running on your own machine — with the provider and data path labelled on every chat, so you always know where a prompt goes.</p>
+      <div class="provider-row">
+        <div class="provider-card">
+          <b><span class="dot cloud"></span>Groq cloud</b>
+          <p>Fast hosted models. Prompts are sent to Groq and subject to its rate limits and data policy.</p>
+        </div>
+        <div class="provider-card">
+          <b><span class="dot local"></span>Ollama local</b>
+          <p>Models on your machine. Prompts stay local when the backend runs on your device.</p>
+        </div>
+      </div>
+    </div>
+    <div class="gate-foot">
+      <a href="https://layyzee.github.io" target="_blank" rel="noopener">Balaji OS portfolio</a>
+      <span>Assistant modes · Documents · Voice · Prompt library</span>
+    </div>
+  </div>
+  <div class="gate-right">
+    <div class="gate-card">
+      <h2>Open your workspace</h2>
+      <p class="sub" id="gateSub">Checking for the LocalMind backend on this origin…</p>
+      <form id="gateForm">
+        <div class="field">
+          <label for="passwordInput">Workspace password</label>
+          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Master password">
+        </div>
+        <div style="height:14px"></div>
+        <button class="btn primary" type="submit" id="unlockBtn">Unlock workspace</button>
+        <div class="gate-error" id="gateError" role="alert"></div>
+      </form>
+      <div class="divider">or look around first</div>
+      <button class="btn ghost" id="demoBtn" type="button" style="width:100%">Try the recruiter demo</button>
+      <div class="demo-limits">
+        <b>Recruiter demo.</b>
+        <ul>
+          <li>With the backend reachable: a real, sandboxed demo session</li>
+          <li>With no backend reachable: sample chats and simulated replies in this tab, clearly labelled</li>
+          <li>Export works either way, so you can keep anything you create</li>
+        </ul>
+      </div>
+      <p class="gate-note">The password is checked by the server and never stored in the page. The sign-in token is kept in sessionStorage for this tab session only, and cleared when you lock.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app">
+  <div id="scrim"></div>
+  <aside id="sidebar" aria-label="Conversations">
+    <div class="side-head">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3v3M12 3v3M16 3v3M8 18v3M12 18v3M16 18v3M3 8h3M3 12h3M3 16h3M18 8h3M18 12h3M18 16h3"/><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></span>
+        <span>LocalMind AI</span>
+      </div>
+      <button class="icon-btn" id="themeBtn" title="Toggle light / dark" aria-label="Toggle light or dark theme"></button>
+    </div>
+    <div class="side-actions">
+      <button class="btn new-chat" id="newChatBtn"></button>
+      <div class="search-box">
+        <svg class="ic sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" placeholder="Search chats" aria-label="Search chats">
+      </div>
+    </div>
+    <div class="folder-chips" id="folderChips"></div>
+    <nav id="chatList" aria-label="Chat list"></nav>
+    <div class="side-nav">
+      <button data-panel="prompts" class="panel-link"></button>
+      <button data-panel="memory" class="panel-link"></button>
+      <button data-panel="settings" class="panel-link"></button>
+      <button id="paletteBtn"></button>
+      <a href="https://layyzee.github.io" target="_blank" rel="noopener" id="portfolioLink"></a>
+    </div>
+    <div class="user-chip">
+      <span class="avatar" id="userAvatar">G</span>
+      <span class="who"><b id="userName">Guest</b><span id="userRole">Recruiter demo · sandboxed</span></span>
+      <button class="icon-btn" id="lockBtn" title="Back to entry screen" aria-label="Back to entry screen"></button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <header id="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="Open sidebar"></button>
+      <button class="model-btn" id="modelBtn" aria-haspopup="true" aria-expanded="false"></button>
+      <span class="badge demo" id="engineBadge">Demo engine</span>
+      <div class="top-spacer"></div>
+      <button class="icon-btn" id="searchInChatBtn" title="Search in this chat (Ctrl F)" aria-label="Search in this chat"></button>
+      <button class="toggle-btn" id="webToggle" aria-pressed="false" title="Web search (needs backend)"></button>
+      <button class="icon-btn" id="exportBtn" title="Export chat as Markdown" aria-label="Export chat as Markdown"></button>
+      <button class="icon-btn" id="printBtn" title="Clean reading view" aria-label="Clean reading view"></button>
+      <button class="icon-btn" id="panelBtn" title="Modes, prompts, memory and settings" aria-label="Open side panel"></button>
+    </header>
+
+    <div id="onboard" role="note"></div>
+    <div id="chatSearchBar" role="search" aria-label="Search within this chat">
+      <div class="search-box">
+        <svg class="ic sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="chatSearchInput" type="search" placeholder="Search in this chat…" aria-label="Search in this chat">
+      </div>
+      <span id="chatSearchCount">0 matches</span>
+      <button class="btn ghost sm" id="chatSearchPrev" type="button">Previous</button>
+      <button class="btn ghost sm" id="chatSearchNext" type="button">Next</button>
+      <button class="icon-btn" id="chatSearchClose" aria-label="Close chat search"></button>
+    </div>
+    <div id="scroll"><div class="thread" id="thread"></div></div>
+
+    <div id="composerWrap">
+      <div class="composer">
+        <div class="edit-banner" id="editBanner"><span>Editing a message — sending will replace it and everything after it.</span><button id="cancelEdit" type="button">Cancel</button></div>
+        <div class="attach-row" id="attachRow"></div>
+        <textarea id="input" rows="1" placeholder="Message LocalMind AI…" aria-label="Message LocalMind AI"></textarea>
+        <div class="composer-bar">
+          <button class="icon-btn" id="attachBtn" title="Attach a text document (.txt, .md, .csv, .json)" aria-label="Attach a document"></button>
+          <input type="file" id="fileInput" multiple accept=".txt,.md,.markdown,.csv,.json,.log,text/plain,text/markdown,text/csv,application/json" hidden>
+          <button class="icon-btn" id="micBtn" title="Voice dictation" aria-label="Voice dictation"></button>
+          <button class="icon-btn" id="modeBtn" title="Assistant modes" aria-label="Assistant modes"></button>
+          <div class="meter" title="Rough estimate only: about 4 characters per token">
+            <span id="meterText">~0 tokens</span>
+            <span class="track"><span class="fill" id="meterFill" style="display:block;width:0%"></span></span>
+          </div>
+          <button id="sendBtn" aria-label="Send message"></button>
+        </div>
+      </div>
+      <p class="composer-hint" id="composerHint"></p>
+    </div>
+  </main>
+</div>
+
+<!-- Model menu -->
+<div id="modelMenu" role="menu" aria-label="Choose a model"></div>
+
+<!-- Right panel -->
+<aside id="panel" aria-label="Modes, prompts, memory and settings">
+  <div class="panel-head">
+    <h2 id="panelTitle">Assistant modes</h2>
+    <button class="icon-btn" id="panelClose" aria-label="Close panel"></button>
+  </div>
+  <div class="panel-tabs" id="panelTabs">
+    <button data-tab="modes">Modes</button>
+    <button data-tab="prompts">Prompts</button>
+    <button data-tab="memory">Memory</button>
+    <button data-tab="settings">Settings</button>
+  </div>
+  <div class="panel-body" id="panelBody"></div>
+</aside>
+
+<!-- Generic modal -->
+<div class="overlay" id="overlay"><div class="modal" id="modalBox" role="dialog" aria-modal="true"></div></div>
+<!-- Command palette -->
+<div class="overlay" id="paletteOverlay">
+  <div class="modal palette" role="dialog" aria-modal="true" aria-label="Command palette">
+    <input id="paletteInput" type="text" placeholder="Search chats, prompts and actions…" aria-label="Search chats, prompts and actions">
+    <div id="paletteList"></div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/* ================= Icons (inline SVG, no emoji) ================= */
+var ICONS = {
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  pin:'<path d="M9 4h6l-1 7 3 3H7l3-3-1-7z"/><path d="M12 14v7"/>',
+  pencil:'<path d="M16.5 4.5l3 3L8 19l-4 1 1-4L16.5 4.5z"/>',
+  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+  book:'<path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1V4z"/><path d="M5 16a1 1 0 0 1 1-1h13"/>',
+  brain:'<path d="M9 4a3 3 0 0 0-3 3 3.5 3.5 0 0 0-1 6.8V17a3 3 0 0 0 3 3h1V4z"/><path d="M15 4a3 3 0 0 1 3 3 3.5 3.5 0 0 1 1 6.8V17a3 3 0 0 1-3 3h-1V4z"/>',
+  sliders:'<path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/>',
+  command:'<path d="M9 9V5a2 2 0 1 0-2 2h2zM15 9V5a2 2 0 1 1 2 2h-2zM9 15v4a2 2 0 1 1-2-2h2zM15 15v4a2 2 0 1 0 2-2h-2z"/><rect x="9" y="9" width="6" height="6"/>',
+  external:'<path d="M14 5h5v5M19 5l-8 8"/><path d="M19 13v6H5V5h6"/>',
+  lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  download:'<path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/>',
+  printer:'<path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/>',
+  panel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/>',
+  clip:'<path d="M20 12.5l-8.2 8.2a5 5 0 0 1-7-7L13 5.5a3.3 3.3 0 0 1 4.7 4.7l-8 8a1.7 1.7 0 0 1-2.4-2.4l7.2-7.2"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+  spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8L19 15.5z"/>',
+  send:'<path d="M12 19V6M6 11l6-6 6 6"/>',
+  stop:'<rect x="7" y="7" width="10" height="10" rx="2"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+  refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/>',
+  volume:'<path d="M4 10v4h3l5 4V6l-5 4H4z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/>',
+  chevron:'<path d="M6 9l6 6 6-6"/>',
+  check:'<path d="M4.5 12.5l5 5L19.5 7"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/>',
+  moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+  file:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/>',
+  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>',
+  msg:'<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/>',
+  upload:'<path d="M12 15V4M7 8l5-5 5 5"/><path d="M4 20h16"/>',
+  branch:'<circle cx="6" cy="5" r="2.4"/><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="7" r="2.4"/><path d="M6 7.4v9.2M18 9.4c0 5-6 3.4-9.5 6"/>',
+  thumbUp:'<path d="M7 21V10M7 10l4.2-6.2c1.6 0 2.6 1.1 2.4 2.7L13 10h6.2c1 0 1.7.9 1.5 1.9l-1 6.4c-.2 1.2-1.2 2-2.4 2H7"/>',
+  thumbDown:'<path d="M7 3v11M7 14l4.2 6.2c1.6 0 2.6-1.1 2.4-2.7L13 14h6.2c1 0 1.7-.9 1.5-1.9l-1-6.4C19.5 4.5 18.5 3.7 17.3 3.7H7"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>',
+  alert:'<path d="M12 4L2.8 20h18.4L12 4z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>',
+  user:'<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>'
+};
+function ic(name, cls){ return '<svg class="ic '+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[name]+'</svg>'; }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function uid(){ return 'id'+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4); }
+function $(id){ return document.getElementById(id); }
+
+/* ================= Catalogues ================= */
+var MODELS = [
+  {id:'llama-3.3-70b', name:'Llama 3.3 70B', provider:'Groq cloud', kind:'cloud', ctx:128000, caps:['General','Writing','128k context'],
+   blurb:'Strong general reasoning and writing. Prompts are sent to Groq; free-tier rate limits apply.'},
+  {id:'llama-3.1-8b', name:'Llama 3.1 8B', provider:'Groq cloud', kind:'cloud', ctx:128000, caps:['Everyday Q&A','Drafts','128k context'],
+   blurb:'Small and quick for everyday questions. Prompts are sent to Groq; free-tier rate limits apply.'},
+  {id:'qwen3-32b', name:'Qwen3 32B', provider:'Groq cloud', kind:'cloud', ctx:128000, caps:['Code','Structured output','128k context'],
+   blurb:'Good at code and structured answers. Prompts are sent to Groq; free-tier rate limits apply.'},
+  {id:'ollama-llama3.1-8b', name:'Llama 3.1 8B', provider:'Ollama local', kind:'local', ctx:32000, caps:['Private','General','32k context'],
+   blurb:'Runs on your machine through Ollama. Prompts stay local when the backend runs on your device.'},
+  {id:'ollama-qwen2.5-coder-7b', name:'Qwen2.5 Coder 7B', provider:'Ollama local', kind:'local', ctx:32000, caps:['Private','Code','32k context'],
+   blurb:'Local coding model through Ollama. Slower than cloud, private by default.'},
+  {id:'ollama-mistral-7b', name:'Mistral 7B', provider:'Ollama local', kind:'local', ctx:32000, caps:['Private','Summaries','32k context'],
+   blurb:'Light local model through Ollama for drafts and summaries on-device.'}
+];
+var DEMO_MODELS=MODELS.slice();
+function cleanModelName(name){
+  return String(name||'').replace(/\s*[·\-\u2013\u2014|]?\s*~?\d+(\.\d+)?\s*(t\/s|tok\/s|tokens?\s*\/\s*s(ec)?|tokens? per second)\b/gi,'')
+    .replace(/\s*\([^)]*(t\/s|tokens? per second)[^)]*\)/gi,'').replace(/\s{2,}/g,' ').trim();
+}
+function modelById(id){
+  for(var i=0;i<MODELS.length;i++) if(MODELS[i].id===id) return MODELS[i];
+  if(id){
+    var local=/ollama|local/i.test(id);
+    return {id:id, name:cleanModelName(id)||id, provider:local?'Ollama local':'Backend model',
+      kind:local?'local':'cloud', ctx:local?32000:128000, caps:[], blurb:''};
+  }
+  return MODELS[0];
+}
+
+var MODES = [
+  {id:'general', name:'General', desc:'Balanced help for everyday questions, drafts and decisions.',
+   system:'You are LocalMind AI, a clear and practical assistant. Answer directly, structure longer answers, and say when you are unsure.',
+   templates:['Explain this like I am smart but new to it: ','Give me pros, cons and a recommendation for: ','Turn these rough notes into a clear summary: ']},
+  {id:'scrum', name:'Scrum Master coach', desc:'Ceremonies, impediments, metrics and stakeholder conversations.',
+   system:'You are a senior Scrum Master coach. Give practical, team-level advice grounded in Scrum and flow metrics. Keep language simple and interview-ready when asked.',
+   templates:['How do I run a retro for a quiet team?','My sprint keeps spilling over. What do I check first?','Draft a stakeholder update about a delayed release: ']},
+  {id:'jira', name:'Jira admin', desc:'Workflows, boards, JQL, automation and permission schemes.',
+   system:'You are an expert Jira administrator. Give exact configuration steps, JQL where useful, and warn about permission or workflow side effects.',
+   templates:['Write JQL for issues blocked more than 3 days','Design a workflow for a support team with SLA states','How should I structure projects for 3 squads on one product?']},
+  {id:'code', name:'Code reviewer', desc:'Reviews, debugging and small refactors with runnable snippets.',
+   system:'You are a careful code reviewer. Point out bugs first, then simplifications. Show small corrected snippets, not full rewrites, unless asked.',
+   templates:['Review this function for bugs: ','Explain this error and the likely fix: ','Refactor this to be simpler without changing behaviour: ']},
+  {id:'writer', name:'Writer & editor', desc:'Emails, posts and documents in a human voice.',
+   system:'You are an editor who keeps the author voice. Tighten wording, fix grammar, and offer one stronger alternative line where it helps.',
+   templates:['Make this email shorter and warmer: ','Rewrite this in simple, confident English: ','Give me 5 headline options for: ']},
+  {id:'interview', name:'Interview practice', desc:'Scrum Master interview Q&A in short, speakable sentences.',
+   system:'You are an interview coach for a Scrum Master with 7.5 years in IT. Ask one question at a time, then give a model answer in short simple sentences using STAR where it fits.',
+   templates:['Ask me a tricky scenario question, then grade my answer','Give me a 60-second answer for: Tell me about yourself','How do I answer: How do you handle a resistant team?']},
+  {id:'docs', name:'Document analyst', desc:'Summaries and answers grounded in an attached document.',
+   system:'You analyse the attached document only. Quote or cite the relevant part, and say plainly when the document does not contain the answer.',
+   templates:['Summarise the attached document in 5 bullets','What decisions and dates does this document mention?','List risks or open questions in this document']}
+];
+function modeById(id){ for(var i=0;i<MODES.length;i++) if(MODES[i].id===id) return MODES[i]; return MODES[0]; }
+
+var STARTERS = [
+  {t:'Plan a sprint retro', s:'Formats for a quiet team, with timings', p:'How do I run a 45-minute retro for a quiet team that only says "everything is fine"?', mode:'scrum'},
+  {t:'Write tricky JQL', s:'Blocked, stale and unassigned issues', p:'Write JQL to find issues blocked for more than 3 days, plus anything unassigned in the current sprint.', mode:'jira'},
+  {t:'Practise an interview answer', s:'Short sentences you can say out loud', p:'Give me a 60-second spoken answer for: "How do you handle conflict inside the team?"', mode:'interview'},
+  {t:'Review a code snippet', s:'Bugs first, then simplifications', p:'Review this JavaScript for bugs:\n\nfunction total(items){ let sum = 0; for (let i = 0; i <= items.length; i++) { sum += items[i].price; } return sum; }', mode:'code'}
+];
+
+/* ================= State (in-memory for this tab; export to keep) ================= */
+var state = {
+  user:{name:'', role:'demo'},
+  chats:[], activeId:null,
+  modelId:'llama-3.3-70b', modeId:'general',
+  webSearch:false, useBackend:false, temperature:0.7,
+  authToken:null, isDemoSession:false, backendAvailable:null,
+  ollamaOnline:null, hasGroqKey:null, liveModels:false, abortStream:null,
+  systemPrompt:MODES[0].system,
+  query:'', folderFilter:'All', pinnedOnly:false,
+  attachments:[], editingId:null,
+  defaultModelId:'llama-3.3-70b', defaultModeId:'general', memoryOn:true,
+  onboardDismissed:false, chatSearch:{open:false,q:'',idx:0,count:0},
+  streaming:false, streamTimer:null, stopStream:false,
+  panelTab:'modes',
+  folders:['Work','Learning','Personal'],
+  prompts:[
+    {id:uid(), title:'Sprint goal check', body:'Here is our sprint goal and backlog. Is the goal outcome-based? What would you cut to protect it?', custom:false},
+    {id:uid(), title:'Stakeholder update', body:'Draft a short stakeholder update: what shipped, what slipped, what we need from them. Tone: calm and specific.', custom:false},
+    {id:uid(), title:'Explain simply', body:'Explain the following in simple English with one real example, then give me a one-line version I can say in a meeting: ', custom:false},
+    {id:uid(), title:'Decision table', body:'Compare these options in a table: cost, risk, effort, and your recommendation with reasoning: ', custom:false}
+  ],
+  memory:[
+    {id:uid(), text:'Prefers short, simple sentences that are easy to say out loud.'},
+    {id:uid(), text:'Scrum Master background: CSM, SAFe 6.0 SSM, UK BFSI/FinTech squads.'},
+    {id:uid(), text:'Interested in Jira administration (ACP-120) and Agile Coach growth.'}
+  ],
+  docsAttached:0
+};
+
+function seedChats(){
+  var now = Date.now();
+  function m(role, content, mins, model){ return {id:uid(), role:role, content:content, ts:now-mins*60000, model:model||null}; }
+  state.chats = [
+    {id:uid(), title:'Retro formats for a quiet team', folder:'Work', tags:['scrum','retro'], pinned:true,
+     model:'llama-3.3-70b', mode:'scrum', created:now-86400000*2, messages:[
+       m('user','My team says "everything is fine" in every retro. What format actually gets them talking?', 2900),
+       m('assistant','Try **Sailboat** or **4Ls** with silent writing first — quiet teams open up when nobody has to speak first.\n\n### A 45-minute flow that works\n- **5 min** — Silent sticky notes: winds (helping us), anchors (slowing us)\n- **10 min** — Cluster together, no debate yet\n- **15 min** — Dot-vote, discuss only the top two anchors\n- **10 min** — Agree one experiment with an owner and a date\n- **5 min** — Rate the retro itself, 1–5\n\nOne rule that changes everything: the loudest voice speaks last. Say it kindly, enforce it every time.', 2899, 'llama-3.3-70b')
+     ]},
+    {id:uid(), title:'JQL for blocked and stale issues', folder:'Work', tags:['jira','jql'], pinned:false,
+     model:'qwen3-32b', mode:'jira', created:now-86400000, messages:[
+       m('user','JQL for issues blocked more than 3 days in my project?', 1500),
+       m('assistant','Assuming "Blocked" is a status (not just a flag), this does it:\n\n```jql\nproject = ABC AND status = Blocked AND statusCategoryChangedDate <= -3d ORDER BY updated ASC\n```\n\nIf blocked is a **flag** instead of a status, use:\n\n```jql\nproject = ABC AND Flagged = Impediment AND updated <= -3d\n```\n\nTell me your status names and I will tune it exactly.', 1499, 'qwen3-32b')
+     ]},
+    {id:uid(), title:'Interview practice: conflict answer', folder:'Learning', tags:['interview'], pinned:false,
+     model:'ollama-llama3.1-8b', mode:'interview', created:now-3600000*5, messages:[
+       m('user','How do I answer "How do you handle conflict in the team?" in simple English?', 300),
+       m('assistant','Say it in four short steps — **listen, separate, agree, follow up**:\n\n> "First, I listen to both sides separately. I focus on the problem, not the person. Then I bring them together and agree on one next step. After one week, I check if it worked."\n\nThat is under 30 seconds, it is honest, and it shows a method. Want to practise the follow-up question they usually ask next?', 299, 'ollama-llama3.1-8b')
+     ]}
+  ];
+  state.activeId = state.chats[0].id;
+}
+function activeChat(){ for(var i=0;i<state.chats.length;i++) if(state.chats[i].id===state.activeId) return state.chats[i]; return null; }
+function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('show');},2600); }
+function timeLabel(ts){
+  var d=new Date(ts), now=new Date(), sameDay=d.toDateString()===now.toDateString();
+  if(sameDay) return d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+  var y=new Date(now-86400000); if(d.toDateString()===y.toDateString()) return 'Yesterday';
+  return d.toLocaleDateString([], {day:'numeric',month:'short'});
+}
+function estTokens(text){ return Math.max(0, Math.ceil(String(text||'').length/4)); }
+function chatTokens(chat){ var n=estTokens(state.systemPrompt); chat.messages.forEach(function(m){ n+=estTokens(m.content)+(m.docText?estTokens(m.docText):0); }); return n; }
+</script>
+<script>
+/* ================= Safe markdown ================= */
+function inlineMd(s){
+  s = esc(s);
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  return s;
+}
+function renderMd(src){
+  var lines = String(src||'').split('\n'), html='', i=0, list=null;
+  function closeList(){ if(list){ html += list==='ul' ? '</ul>' : '</ol>'; list=null; } }
+  while(i<lines.length){
+    var line = lines[i];
+    if(/^```/.test(line)){
+      closeList();
+      var lang = line.slice(3).trim() || 'code', buf=[];
+      i++;
+      while(i<lines.length && !/^```/.test(lines[i])){ buf.push(lines[i]); i++; }
+      i++;
+      html += '<pre><div class="code-head"><span>'+esc(lang)+'</span><button type="button" data-copy-code>Copy</button></div><code>'+esc(buf.join('\n'))+'</code></pre>';
+      continue;
+    }
+    if(/^\s*$/.test(line)){ closeList(); i++; continue; }
+    var h = line.match(/^(#{2,4})\s+(.*)$/);
+    if(h){ closeList(); html += '<h'+(h[1].length+1)+'>'+inlineMd(h[2])+'</h'+(h[1].length+1)+'>'; i++; continue; }
+    if(/^>\s?/.test(line)){ closeList(); html += '<blockquote>'+inlineMd(line.replace(/^>\s?/,''))+'</blockquote>'; i++; continue; }
+    var ul = line.match(/^\s*[-*]\s+(.*)$/);
+    if(ul){ if(list!=='ul'){ closeList(); html+='<ul>'; list='ul'; } html+='<li>'+inlineMd(ul[1])+'</li>'; i++; continue; }
+    var ol = line.match(/^\s*\d+[.)]\s+(.*)$/);
+    if(ol){ if(list!=='ol'){ closeList(); html+='<ol>'; list='ol'; } html+='<li>'+inlineMd(ol[1])+'</li>'; i++; continue; }
+    closeList();
+    var para=[line]; i++;
+    while(i<lines.length && !/^\s*$/.test(lines[i]) && !/^```/.test(lines[i]) && !/^\s*[-*]\s+/.test(lines[i]) && !/^\s*\d+[.)]\s+/.test(lines[i]) && !/^#{2,4}\s+/.test(lines[i]) && !/^>\s?/.test(lines[i])){ para.push(lines[i]); i++; }
+    html += '<p>'+inlineMd(para.join(' '))+'</p>';
+  }
+  closeList();
+  return html;
+}
+
+/* ================= Demo engine (labelled, no fabricated live data) ================= */
+function firstSentence(text){
+  var clean = String(text).replace(/\s+/g,' ').trim();
+  var m = clean.match(/^[^.!?]{10,220}[.!?]/);
+  return m ? m[0] : clean.slice(0,200);
+}
+function docAnswer(prompt, doc){
+  var text = doc.text, words = text.split(/\s+/).filter(Boolean).length;
+  var lines = text.split('\n').map(function(l){return l.trim();}).filter(Boolean);
+  var headings = lines.filter(function(l){ return /^#{1,4}\s/.test(l) || (l.length<70 && /:$/.test(l)); }).slice(0,6);
+  var lower = prompt.toLowerCase();
+  var wantsSummary = /summar|summary|tldr|overview|key point/.test(lower);
+  var keywords = lower.replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(function(w){ return w.length>3 && ['what','does','this','document','about','with','from','that','have','when','where','which'].indexOf(w)<0; });
+  var hits = [];
+  if(!wantsSummary && keywords.length){
+    lines.forEach(function(l){ var ll=l.toLowerCase(); var score=0; keywords.forEach(function(k){ if(ll.indexOf(k)>=0) score++; }); if(score>0 && l.length>25) hits.push({l:l,score:score}); });
+    hits.sort(function(a,b){return b.score-a.score;});
+    hits = hits.slice(0,4);
+  }
+  var out = 'I read **'+doc.name+'** in your browser ('+words.toLocaleString()+' words). ';
+  if(hits.length){
+    out += 'The parts that match your question:\n\n';
+    hits.forEach(function(h){ out += '> '+h.l.slice(0,280)+'\n\n'; });
+    out += 'That is quoted from the document itself. Ask a follow-up and I will search it again.';
+  } else {
+    out += 'Here is the shape of it:\n\n';
+    out += '- **Opens with:** '+firstSentence(text)+'\n';
+    if(headings.length) out += '- **Sections spotted:** '+headings.map(function(h){return h.replace(/^#+\s*/,'');}).join(' · ')+'\n';
+    out += '- **Length:** '+words.toLocaleString()+' words, about '+Math.max(1,Math.round(words/200))+' minutes to read\n\n';
+    out += 'Ask me something specific — a date, a decision, a name — and I will pull the matching lines out of the document.';
+  }
+  return out;
+}
+function demoReply(prompt, chat){
+  var p = prompt.trim(), lower = p.toLowerCase();
+  var lastUser = null;
+  for(var i=chat.messages.length-1;i>=0;i--){ if(chat.messages[i].role==='user'){ lastUser=chat.messages[i]; break; } }
+  if(lastUser && lastUser.docText) return docAnswer(p, {name:lastUser.docName, text:lastUser.docText});
+  var mode = modeById(state.modeId);
+  var webNote = state.webSearch ? '\n\n> Web search is on, but the demo engine cannot browse. With the backend connected, this answer would cite live sources instead of guessing.' : '';
+  if(/^(hi|hello|hey|namaste)\b/.test(lower) && p.length<40){
+    var who = state.user.name ? ' '+state.user.name.split(' ')[0] : '';
+    return 'Hello'+who+'. I am running in **'+mode.name+'** mode on the demo engine right now, so my replies are simulated locally.\n\nTry asking me to plan a retro, write JQL, draft an email, or attach a text file and ask about it — document answers use your real file.';
+  }
+  if(/jql|jira|workflow|board|kanban|backlog/.test(lower)){
+    return 'Here is a practical Jira approach for that:\n\n### Start from the question, not the board\n- **What decision** will this view or workflow support? Name it first.\n- Keep statuses to the states work truly waits in — every extra status is a place tickets go to hide.\n- Use a **flag** for blocked, not a status, unless blocked work has its own owner and SLA.\n\n### A JQL pattern you can adapt\n```jql\nproject = ABC AND sprint in openSprints()\nAND (Flagged = Impediment OR assignee is EMPTY)\nORDER BY priority DESC, updated ASC\n```\n\nTell me your project key, status names and team size, and I will write the exact query and board setup for your case.'+webNote;
+  }
+  if(/retro|retrospective|sprint|scrum|standup|stand-up|velocity|impediment|stakeholder|ceremon/.test(lower)){
+    return 'Here is how I would handle that as a Scrum Master:\n\n### First, look at the flow, not the people\n- Check **where work waits**: review queues and blocked items explain most "slow team" stories.\n- Compare committed vs completed for the last 3 sprints — one bad sprint is weather, three is climate.\n- Ask the team what they would stop doing. That answer is usually the impediment list.\n\n### Then make one small change\nPick a single experiment for the next sprint, with an owner and a check date. Small, finished improvements beat big process redesigns.\n\nWant me to turn this into a 60-second interview answer, or a message you can send the team?'+webNote;
+  }
+  if(/interview|tell me about yourself|star\b|conflict|resistant/.test(lower)){
+    return 'Here is a version in short sentences you can say out loud:\n\n> "In my last role I supported three squads in UK BFSI. My focus was simple: clear sprint goals, honest metrics, and removing blockers fast. When conflict came, I listened to both sides, focused on the problem, and agreed one next step with the team."\n\n### Why this works\n- **Numbers first** — three squads, a real domain\n- **Method second** — listen, focus, agree\n- **No blame** — interviewers listen for that\n\nSay it once out loud, then ask me for the likely follow-up question.';
+  }
+  if(/code|function|bug|error|javascript|python|refactor|debug|api\b/.test(lower)){
+    return 'Here is the pattern I would use, with the common trap called out:\n\n```js\nfunction total(items) {\n  let sum = 0;\n  for (let i = 0; i < items.length; i++) {  // < not <=\n    sum += items[i].price ?? 0;            // guard missing prices\n  }\n  return sum;\n}\n```\n\n### What to check in your version\n- **Off-by-one loops** — `i <= length` reads one past the end\n- **Missing values** — one `undefined` turns the whole total into `NaN`\n- **Empty input** — decide now whether empty means `0` or an error\n\nPaste your actual snippet and I will review that exact code instead of a pattern.'+webNote;
+  }
+  if(/email|write|draft|rewrite|message to|letter/.test(lower)){
+    return 'Here is a clean draft you can adjust:\n\n> Subject: Quick update and one request\n>\n> Hi team,\n>\n> Sharing a short update on where things stand, what changed since last week, and the one decision I need from you by Friday. The details are below — the headline is that we are on track, with one risk I want your eyes on.\n>\n> Thanks,\n> '+(state.user.name||'Balaji')+'\n\n### Why it is shaped this way\n- The **ask and deadline** appear in the first two lines\n- One risk, named early, builds more trust than a perfect-status report\n\nPaste your rough version and I will rewrite it in your voice.';
+  }
+  if(/idea|brainstorm|options|ways to|list/.test(lower)){
+    return 'Here are directions worth exploring, ordered by effort:\n\n1. **Start embarrassingly small** — the version you can finish this week teaches you the most.\n2. **Borrow a proven shape** — adapt something that already works instead of inventing a format.\n3. **Ask the audience** — five honest conversations beat fifty guesses.\n4. **Automate the boring part** — only after you have done it manually twice.\n5. **Write it down publicly** — a short post creates accountability and feedback at once.\n\nTell me your constraints — time, budget, audience — and I will narrow this to the two best fits.'+webNote;
+  }
+  if(/who are you|what are you|localmind|balagpt/.test(lower)){
+    return 'I am **LocalMind AI**, '+ (state.user.name ? state.user.name.split(' ')[0]+'’s' : 'a') +' chat workspace that can run on Groq cloud models or Ollama models on a local machine.\n\nRight now you are talking to the **demo engine**: replies are simulated in your browser and nothing leaves this tab. Unlock with your password (or start a demo session) and the same screen talks to the model you pick above — cloud prompts go to Groq, local prompts stay on the machine.';
+  }
+  var topic = p.replace(/\?+$/,'');
+  if(topic.length>110) topic = topic.slice(0,110)+'…';
+  return 'Good question. Here is a structured take on **"'+topic+'"**:\n\n### The short version\nStart with the outcome you want, work backwards to the smallest first step, and measure something real within a week. Most plans fail from being too big to start, not from being wrong.\n\n### A practical sequence\n- **Clarify** — write the goal in one sentence someone else could repeat\n- **Shrink** — cut scope until the first step fits in one sitting\n- **Check** — decide now what evidence would tell you it is working\n- **Adjust** — review that evidence on a fixed day, not when you remember\n\nGive me a bit more context — your goal, constraints, or what you have tried — and I will make this specific to your situation.'+webNote;
+}
+
+/* ================= Rendering: sidebar ================= */
+function chatPreview(chat){
+  var last = chat.messages[chat.messages.length-1];
+  if(!last) return 'No messages yet';
+  return (last.role==='user' ? 'You: ' : '') + last.content.replace(/[#>*`]/g,'').replace(/\s+/g,' ').slice(0,80);
+}
+function visibleChats(){
+  var q = state.query.trim().toLowerCase();
+  return state.chats.filter(function(c){
+    if(state.folderFilter==='Pinned' && !c.pinned) return false;
+    if(state.folderFilter!=='All' && state.folderFilter!=='Pinned' && c.folder!==state.folderFilter) return false;
+    if(!q) return true;
+    if(c.title.toLowerCase().indexOf(q)>=0) return true;
+    if(c.tags.join(' ').toLowerCase().indexOf(q)>=0) return true;
+    return c.messages.some(function(m){ return m.content.toLowerCase().indexOf(q)>=0; });
+  }).sort(function(a,b){
+    var la=a.messages.length?a.messages[a.messages.length-1].ts:a.created;
+    var lb=b.messages.length?b.messages[b.messages.length-1].ts:b.created;
+    return lb-la;
+  });
+}
+function renderFolders(){
+  var names = ['All','Pinned'].concat(state.folders);
+  $('folderChips').innerHTML = names.map(function(n){
+    var count = n==='All' ? state.chats.length : n==='Pinned' ? state.chats.filter(function(c){return c.pinned;}).length
+      : state.chats.filter(function(c){return c.folder===n;}).length;
+    return '<button class="chip'+(state.folderFilter===n?' on':'')+'" data-folder="'+esc(n)+'">'+esc(n)+' · '+count+'</button>';
+  }).join('') + '<button class="chip" id="addFolderBtn" title="New folder">+ Folder</button>';
+  Array.prototype.forEach.call($('folderChips').querySelectorAll('[data-folder]'), function(b){
+    b.onclick=function(){ state.folderFilter=b.getAttribute('data-folder'); renderFolders(); renderChatList(); };
+  });
+  $('addFolderBtn').onclick=function(){
+    openModal({title:'New folder', sub:'Folders group chats in the sidebar. Tags can be added per chat in Settings.',
+      fields:[{id:'name', label:'Folder name', placeholder:'e.g. Job search'}], confirm:'Create folder',
+      onConfirm:function(v){ var n=(v.name||'').trim(); if(!n) return false;
+        if(state.folders.indexOf(n)>=0){ toast('That folder already exists'); return false; }
+        state.folders.push(n); state.folderFilter=n; renderFolders(); renderChatList(); toast('Folder "'+n+'" created'); }});
+  };
+}
+function chatItemHtml(c){
+  var tags = c.tags.length ? '<span class="tags">'+c.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('')+'</span>' : '';
+  return '<div class="chat-item'+(c.id===state.activeId?' active':'')+'" role="button" tabindex="0" data-chat="'+c.id+'" aria-label="Open chat '+esc(c.title)+'">'
+    + '<div class="t">'+esc(c.title)+'</div>'
+    + '<div class="m">'+esc(chatPreview(c))+'</div>' + tags
+    + '<span class="chat-tools">'
+    + '<button data-act="pin" class="'+(c.pinned?'pinned':'')+'" title="'+(c.pinned?'Unpin':'Pin')+'" aria-label="'+(c.pinned?'Unpin chat':'Pin chat')+'">'+ic('pin','sm')+'</button>'
+    + '<button data-act="rename" title="Rename" aria-label="Rename chat">'+ic('pencil','sm')+'</button>'
+    + '<button data-act="delete" title="Delete" aria-label="Delete chat">'+ic('trash','sm')+'</button>'
+    + '</span></div>';
+}
+function renderChatList(){
+  var list = visibleChats(), el = $('chatList');
+  if(!list.length){
+    el.innerHTML = '<div class="empty-state" style="margin:8px 2px"><b>'+(state.query ? 'No matches' : 'No chats here yet')+'</b>'
+      + (state.query ? 'Nothing matches "'+esc(state.query)+'". Try a shorter search or clear the folder filter.' : 'Start a new chat and it will show up here, grouped by folder.')
+      + '<br><button class="btn soft sm" id="emptyNewChat">New chat</button></div>';
+    $('emptyNewChat').onclick=function(){ newChat(); };
+    return;
+  }
+  var pinned = list.filter(function(c){return c.pinned;});
+  var rest = list.filter(function(c){return !c.pinned;});
+  var html='';
+  if(pinned.length && state.folderFilter!=='Pinned') html += '<div class="list-label">Pinned</div>' + pinned.map(chatItemHtml).join('');
+  if(rest.length) html += '<div class="list-label">'+(pinned.length && state.folderFilter!=='Pinned' ? 'Recent' : 'Chats')+'</div>' + rest.map(chatItemHtml).join('');
+  if(state.folderFilter==='Pinned') html = '<div class="list-label">Pinned</div>' + pinned.map(chatItemHtml).join('');
+  el.innerHTML = html;
+  Array.prototype.forEach.call(el.querySelectorAll('.chat-item'), function(item){
+    var id = item.getAttribute('data-chat');
+    item.onclick=function(e){ if(e.target.closest('.chat-tools')) return; selectChat(id); };
+    item.onkeydown=function(e){ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); selectChat(id); } };
+    Array.prototype.forEach.call(item.querySelectorAll('[data-act]'), function(btn){
+      btn.onclick=function(e){ e.stopPropagation(); chatAction(btn.getAttribute('data-act'), id); };
+    });
+  });
+}
+function findChat(id){ for(var i=0;i<state.chats.length;i++) if(state.chats[i].id===id) return state.chats[i]; return null; }
+function chatAction(act, id){
+  var c = findChat(id); if(!c) return;
+  if(act==='pin'){ c.pinned=!c.pinned; renderFolders(); renderChatList(); toast(c.pinned?'Chat pinned':'Chat unpinned'); }
+  if(act==='rename'){
+    openModal({title:'Rename chat', fields:[{id:'title', label:'Chat title', value:c.title}], confirm:'Save title',
+      onConfirm:function(v){ var t=(v.title||'').trim(); if(!t) return false; c.title=t; renderChatList();
+        toast(state.useBackend&&c.backend?'Renamed in this tab — the backend title is unchanged':'Chat renamed'); }});
+  }
+  if(act==='delete'){
+    openModal({title:'Delete this chat?', sub:'"'+c.title+'" will be removed '+(state.useBackend&&c.backend?'from the backend':'from this tab')+'. Export first if you want to keep it.',
+      confirm:'Delete chat', danger:true,
+      onConfirm:function(){
+        var idx=state.chats.indexOf(c);
+        state.chats = state.chats.filter(function(x){return x.id!==id;});
+        if(state.activeId===id){ state.activeId = state.chats.length ? state.chats[0].id : null; if(!state.activeId) newChat(true); }
+        renderFolders(); renderChatList(); renderThread(); updateMeter();
+        if(state.useBackend && c.backend){
+          apiFetch('/api/conversations/'+encodeURIComponent(id), {method:'DELETE'}).then(function(){
+            toast('Chat deleted from the backend');
+          }).catch(function(err){
+            state.chats.splice(Math.min(idx,state.chats.length),0,c);
+            renderFolders(); renderChatList();
+            toast('Delete failed on the backend ('+err.message+') — chat restored');
+          });
+        } else toast('Chat deleted');
+      }});
+  }
+}
+function selectChat(id){
+  var c=findChat(id); if(!c) return;
+  state.activeId=id;
+  if(state.useBackend && c.backend && !c.loaded) loadBackendMessages(c);
+  if(c.model) state.modelId=c.model;
+  if(c.mode){ state.modeId=c.mode; state.systemPrompt=modeById(c.mode).system; }
+  cancelEdit();
+  renderChatList(); renderThread(); renderModelBtn(); updateMeter(); closeSidebarMobile();
+}
+function newChat(silent){
+  var c={id:uid(), title:'New chat', folder: state.folderFilter!=='All'&&state.folderFilter!=='Pinned'?state.folderFilter:'Work',
+    tags:[], pinned:false, model:state.defaultModelId, mode:state.defaultModeId, created:Date.now(), messages:[], backend:false, loaded:true};
+  state.modelId=state.defaultModelId; state.modeId=state.defaultModeId; state.systemPrompt=modeById(state.modeId).system;
+  state.chats.unshift(c); state.activeId=c.id;
+  renderFolders(); renderChatList(); renderThread(); renderModelBtn(); updateMeter(); closeSidebarMobile();
+  if(!silent){ $('input').focus(); }
+  return c;
+}
+</script>
+<script>
+/* ================= Rendering: thread ================= */
+function greeting(){
+  var first = state.user.name ? state.user.name.split(' ')[0] : '';
+  return first ? 'Hello, '+esc(first) : 'Hello';
+}
+function renderThread(){
+  var chat = activeChat(), el = $('thread');
+  if(!chat || !chat.messages.length){
+    var mode = modeById(state.modeId);
+    el.innerHTML =
+      '<div class="welcome"><h1>'+greeting()+'</h1>'
+      + '<p>'+(state.useBackend && state.isDemoSession
+          ? 'You are in a real recruiter demo session on the backend. Replies come from the model you pick above — cloud and local are labelled so you know where each prompt goes.'
+          : state.useBackend
+          ? 'Connected to your backend. Pick a model above, choose how I should help below, and ask anything. Cloud and local models are labelled so you know where each prompt goes.'
+          : state.user.role==='demo'
+          ? 'You are in the sandboxed recruiter demo. Replies come from a demo engine in your browser — attach a text file and those answers use your real document.'
+          : 'Pick a model above, choose how I should help below, and ask anything. Cloud and local models are labelled so you know where each prompt goes.')
+      + '</p>'
+      + '<div class="mode-strip" role="group" aria-label="Assistant mode">'
+      + MODES.map(function(m){ return '<button class="mode-pill'+(m.id===state.modeId?' on':'')+'" data-mode="'+m.id+'">'+esc(m.name)+'</button>'; }).join('')
+      + '</div>'
+      + '<p style="font-size:13px;color:var(--ink3);margin-top:4px">'+esc(mode.desc)+' Templates for this mode live in the side panel.</p>'
+      + '<div class="starter-grid">'
+      + STARTERS.map(function(s,i){ return '<button class="starter" data-starter="'+i+'"><b>'+esc(s.t)+'</b><span>'+esc(s.s)+'</span></button>'; }).join('')
+      + '</div>'
+      + '<div class="engine-note"><b>'+(state.useBackend?(state.isDemoSession?'Demo session · backend':'Live backend'):'Demo engine')+'.</b> '
+      + (state.useBackend
+          ? 'Messages stream from <span class="mono">/api/chat/stream</span> on this origin and are saved to your conversation history'+(state.isDemoSession?' for this demo session':'')+'.'
+          : 'No backend session, so replies are simulated locally in this tab and labelled as such. Unlock with your password, or start a demo session, when the backend is reachable.')
+      + '</div></div>';
+    $('scroll').scrollTop=0;
+    Array.prototype.forEach.call(el.querySelectorAll('[data-mode]'), function(b){
+      b.onclick=function(){ setMode(b.getAttribute('data-mode')); };
+    });
+    Array.prototype.forEach.call(el.querySelectorAll('[data-starter]'), function(b){
+      b.onclick=function(){
+        var s=STARTERS[Number(b.getAttribute('data-starter'))];
+        if(s.mode) setMode(s.mode, true);
+        $('input').value=s.p; autoGrow(); updateMeter(); sendMessage();
+      };
+    });
+    return;
+  }
+  el.innerHTML = (chat.branchedFrom ? '<p class="branch-note" style="margin:0 0 16px">Branched from “'+esc(chat.branchedFrom)+'” — the original chat is unchanged.</p>' : '')
+    + chat.messages.map(function(m){ return msgHtml(m, chat); }).join('');
+  bindMsgActions(el);
+  if(state.chatSearch.open && state.chatSearch.q) applyChatHighlights(false);
+  else scrollBottom(false);
+}
+function msgHtml(m, chat){
+  if(m.role==='user'){
+    return '<div class="msg user" data-msg="'+m.id+'"><div class="body">'
+      + '<div class="bubble">'
+      + (m.docName ? '<span class="doc-ref">'+ic('file','sm')+esc(m.docName)+' · read in your browser</span>' : '')
+      + esc(m.content) + '</div>'
+      + '<div class="msg-actions" style="justify-content:flex-end">'
+      + '<button data-mact="branch" title="Copy the chat up to here into a new branch">'+ic('branch','sm')+'Branch</button>'
+      + '<button data-mact="edit">'+ic('pencil','sm')+'Edit &amp; resend</button>'
+      + '<button data-mact="copy">'+ic('copy','sm')+'Copy</button>'
+      + '<span style="align-self:center;font-size:12px;color:var(--ink3)">'+timeLabel(m.ts)+'</span>'
+      + '</div></div></div>';
+  }
+  var model = m.model ? modelById(m.model) : modelById(state.modelId);
+  var isLast = chat.messages[chat.messages.length-1]===m;
+  var body;
+  if(m.error){
+    body = '<div class="error-box" role="alert"><b>'+ic('alert','sm')+'The backend did not answer</b>'
+      + '<p>'+esc(m.error)+' Your message is still in this chat. Retry the backend, or get a clearly labelled demo reply instead.</p>'
+      + '<div class="row-btns"><button class="btn primary sm" data-mact="retry" style="width:auto">'+ic('refresh','sm')+'Retry backend</button>'
+      + '<button class="btn ghost sm" data-mact="demo-fallback">Use demo reply</button></div></div>';
+  } else {
+    body = m.content ? '<div class="md">'+renderMd(m.content)+'</div>'
+      : m.searching ? '<span class="searching-note">'+ic('globe','sm')+'Searching the web…</span>'
+      : '<span class="typing" aria-label="Assistant is typing"><i></i><i></i><i></i></span>';
+    if(m.sources && m.sources.length){
+      body += '<div class="sources"><b>Sources'+(m.searchCount?' · '+m.searchCount+' results':'')+'</b><ul>'
+        + m.sources.map(function(src){
+            var url=(src&&src.url)||'', title=(src&&(src.title||src.url))||String(src);
+            return '<li>'+(/^https?:\/\//i.test(url)
+              ? '<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(title)+'</a>' : esc(title))+'</li>';
+          }).join('') + '</ul></div>';
+    }
+  }
+  return '<div class="msg assistant" data-msg="'+m.id+'">'
+    + '<span class="m-av" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3v3M12 3v3M16 3v3M8 18v3M12 18v3M16 18v3M3 8h3M3 12h3M3 16h3M18 8h3M18 12h3M18 16h3"/><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></span>'
+    + '<div class="body"><div class="meta"><b>LocalMind AI</b>'
+    + '<span class="badge '+model.kind+'">'+esc(model.provider)+'</span>'
+    + '<span>'+esc(model.name)+'</span>'
+    + (m.demo ? '<span class="badge demo">Demo reply</span>' : m.viaDemo ? '<span class="badge demo">Demo session</span>' : '')
+    + '<span>'+timeLabel(m.ts)+'</span></div>'
+    + body
+    + (m.content ? '<div class="msg-actions">'
+        + '<button data-mact="copy">'+ic('copy','sm')+'Copy</button>'
+        + '<button data-mact="speak">'+ic('volume','sm')+'Read aloud</button>'
+        + '<button data-mact="edit-assistant" title="Edit this reply text locally">'+ic('pencil','sm')+'Edit</button>'
+        + '<button data-mact="branch" title="Copy the chat up to here into a new branch">'+ic('branch','sm')+'Branch</button>'
+        + (isLast ? '<button data-mact="regen">'+ic('refresh','sm')+'Regenerate</button>' : '')
+        + '<button data-mact="up" class="'+(m.feedback==='up'?'on':'')+'" aria-pressed="'+(m.feedback==='up')+'" title="Good reply" aria-label="Mark reply as good">'+ic('thumbUp','sm')+'</button>'
+        + '<button data-mact="down" class="'+(m.feedback==='down'?'on':'')+'" aria-pressed="'+(m.feedback==='down')+'" title="Poor reply" aria-label="Mark reply as poor">'+ic('thumbDown','sm')+'</button>'
+        + '</div>' : '')
+    + '</div></div>';
+}
+function bindMsgActions(root){
+  Array.prototype.forEach.call(root.querySelectorAll('[data-copy-code]'), function(b){
+    b.onclick=function(){
+      var code=b.closest('pre').querySelector('code').textContent;
+      copyText(code); b.textContent='Copied'; setTimeout(function(){b.textContent='Copy';},1400);
+    };
+  });
+  Array.prototype.forEach.call(root.querySelectorAll('[data-mact]'), function(b){
+    b.onclick=function(){
+      var wrap=b.closest('[data-msg]'), chat=activeChat(); if(!chat) return;
+      var m=null; chat.messages.forEach(function(x){ if(x.id===wrap.getAttribute('data-msg')) m=x; });
+      if(!m) return;
+      var act=b.getAttribute('data-mact');
+      if(act==='copy') copyText(m.content);
+      if(act==='speak') speak(m.content);
+      if(act==='regen') regenerate();
+      if(act==='branch') branchFromMessage(chat, m);
+      if(act==='up' || act==='down'){
+        m.feedback = (m.feedback===act) ? null : act;
+        renderThread();
+        toast(m.feedback==='up' ? 'Thanks — marked as a good reply' : m.feedback==='down' ? 'Noted — marked as a poor reply' : 'Feedback cleared');
+      }
+      if(act==='edit-assistant'){
+        openModal({title:'Edit reply', sub:'Local edit only — this changes the text in your chat, not the model.',
+          fields:[{id:'text',label:'Reply text',type:'textarea',value:m.content}], confirm:'Save edit',
+          onConfirm:function(v){ if(!v.text.trim()) return false; m.content=v.text; renderThread(); renderChatList(); toast('Reply edited'); }});
+      }
+      if(act==='retry'){
+        chat.messages = chat.messages.filter(function(x){ return x.id!==m.id; });
+        renderThread(); streamReply(chat, m.retryPrompt||'');
+      }
+      if(act==='demo-fallback'){
+        m.error=null; m.demo=true; m.content=demoReply(m.retryPrompt||'', chat);
+        renderThread(); renderChatList(); toast('Demo reply shown — labelled as demo');
+      }
+      if(act==='edit'){
+        if(state.useBackend){ toast('Editing history is not supported by the backend — branch, or send a corrected follow-up'); return; }
+        state.editingId=m.id;
+        $('input').value=m.content; autoGrow(); updateMeter();
+        $('editBanner').classList.add('show');
+        $('input').focus(); scrollBottom(true);
+      }
+    };
+  });
+}
+function branchFromMessage(chat, m){
+  if(state.streaming){ toast('Wait for the current reply to finish, then branch'); return; }
+  var idx=-1; chat.messages.forEach(function(x,i){ if(x.id===m.id) idx=i; });
+  if(idx<0) return;
+  var copy=JSON.parse(JSON.stringify(chat.messages.slice(0,idx+1)));
+  copy.forEach(function(x){ x.id=uid(); });
+  var branch={id:uid(), title:(chat.title.replace(/ \(branch\)$/,'')+' (branch)').slice(0,70),
+    folder:chat.folder, tags:(chat.tags||[]).concat(['branch']).slice(0,6), pinned:false,
+    model:chat.model, mode:chat.mode, created:Date.now(), branchedFrom:chat.title, messages:copy, backend:false, loaded:true};
+  state.chats.unshift(branch); state.activeId=branch.id;
+  if(branch.model) state.modelId=branch.model;
+  if(branch.mode){ state.modeId=branch.mode; state.systemPrompt=modeById(branch.mode).system; }
+  renderFolders(); renderChatList(); renderThread(); renderModelBtn(); updateMeter(); closeSidebarMobile();
+  toast(state.useBackend ? 'Branched locally — sending here starts a new backend conversation without the copied context' : 'Branched — new chat with '+copy.length+' message'+(copy.length===1?'':'s')+', original untouched');
+  $('input').focus();
+}
+function scrollBottom(smooth){
+  var s=$('scroll');
+  requestAnimationFrame(function(){ s.scrollTo({top:s.scrollHeight, behavior:smooth?'smooth':'auto'}); });
+}
+function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast('Copied to clipboard'); }, function(){ toast('Copy failed — select the text manually'); });
+  } else toast('Clipboard is not available in this browser');
+}
+function speak(text){
+  if(!('speechSynthesis' in window)){ toast('Read-aloud is not supported in this browser'); return; }
+  if(window.speechSynthesis.speaking){ window.speechSynthesis.cancel(); toast('Stopped reading'); return; }
+  var clean=text.replace(/```[\s\S]*?```/g,' Code block omitted. ').replace(/[#>*`]/g,'');
+  var u=new SpeechSynthesisUtterance(clean.slice(0,1200));
+  u.rate=1; window.speechSynthesis.speak(u); toast('Reading aloud — tap again to stop');
+}
+function setMode(id, silent){
+  state.modeId=id;
+  state.systemPrompt=modeById(id).system;
+  var chat=activeChat(); if(chat && !chat.messages.length) chat.mode=id;
+  renderThread(); renderPanel();
+  if(!silent) toast(modeById(id).name+' mode');
+}
+
+/* ================= Search within chat ================= */
+function applyChatHighlights(jump){
+  var q=state.chatSearch.q.trim().toLowerCase();
+  var marks=[];
+  if(q){
+    var nodes=[];
+    Array.prototype.forEach.call($('thread').querySelectorAll('.md, .bubble'), function(root){
+      var walker=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var n; while((n=walker.nextNode())){ if(n.nodeValue.toLowerCase().indexOf(q)>=0) nodes.push(n); }
+    });
+    nodes.forEach(function(node){
+      var text=node.nodeValue, lower=text.toLowerCase(), frag=document.createDocumentFragment(), pos=0, at;
+      while((at=lower.indexOf(q,pos))>=0){
+        frag.appendChild(document.createTextNode(text.slice(pos,at)));
+        var mk=document.createElement('mark'); mk.className='hl'; mk.textContent=text.slice(at,at+q.length);
+        frag.appendChild(mk); marks.push(mk); pos=at+q.length;
+      }
+      frag.appendChild(document.createTextNode(text.slice(pos)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+  state.chatSearch.count=marks.length;
+  if(state.chatSearch.idx>=marks.length) state.chatSearch.idx=Math.max(0,marks.length-1);
+  marks.forEach(function(mk,i){ mk.classList.toggle('current', i===state.chatSearch.idx); });
+  $('chatSearchCount').textContent = !q ? 'Type to search' : marks.length ? (state.chatSearch.idx+1)+' of '+marks.length+' match'+(marks.length===1?'':'es') : 'No matches in this chat';
+  if(jump && marks[state.chatSearch.idx]) marks[state.chatSearch.idx].scrollIntoView({block:'center', behavior:'smooth'});
+  return marks;
+}
+function openChatSearch(){
+  state.chatSearch.open=true;
+  $('chatSearchBar').classList.add('open');
+  $('chatSearchInput').value=state.chatSearch.q;
+  renderThread(); applyChatHighlights(false);
+  setTimeout(function(){ $('chatSearchInput').focus(); $('chatSearchInput').select(); },40);
+}
+function closeChatSearch(){
+  state.chatSearch.open=false; state.chatSearch.q=''; state.chatSearch.idx=0;
+  $('chatSearchBar').classList.remove('open');
+  renderThread();
+}
+function stepChatSearch(dir){
+  if(!state.chatSearch.count){ toast('No matches to step through'); return; }
+  state.chatSearch.idx=(state.chatSearch.idx+dir+state.chatSearch.count)%state.chatSearch.count;
+  applyChatHighlights(true);
+}
+
+/* ================= Shortcuts help ================= */
+function openShortcuts(){
+  var rows=[
+    ['Command palette','Ctrl / Cmd + K'],['Search in this chat','Ctrl / Cmd + F'],
+    ['New chat','Ctrl / Cmd + Shift + O'],['Toggle side panel','Ctrl / Cmd + .'],
+    ['Keyboard shortcuts','Ctrl / Cmd + /  or  ?'],
+    ['Send message','Enter'],['New line in composer','Shift + Enter'],
+    ['Stop generating','Esc while streaming, or the stop button'],
+    ['Close dialog / panel / drawer','Esc'],
+    ['Next / previous chat-search match','Enter / Shift + Enter in the search box']
+  ];
+  openModal({title:'Keyboard shortcuts', sub:'Everything here also has a visible button — shortcuts are a bonus, not a requirement.',
+    html:'<div class="kbd-list">'+rows.map(function(r){ return '<div><span>'+esc(r[0])+'</span><span class="kbd">'+esc(r[1])+'</span></div>'; }).join('')+'</div>',
+    cancelLabel:'Close'});
+}
+
+/* ================= Model picker ================= */
+function renderModelBtn(){
+  var m=modelById(state.modelId);
+  $('modelBtn').innerHTML = '<span class="dot '+m.kind+'" aria-hidden="true"></span>'
+    + '<span><span class="mn">'+esc(m.name)+'</span><br><span class="mp">'+esc(m.provider)+' · '+(m.kind==='local'?'stays on device':'sent to provider')+'</span></span>'
+    + ic('chevron','sm');
+  var live = state.useBackend && !state.isDemoSession;
+  $('engineBadge').innerHTML = '<span class="status-dot '+(live?'live':'demo')+'" aria-hidden="true"></span>'
+    + (live ? 'Live · backend' : state.useBackend ? 'Demo session · backend' : 'Demo engine · simulated');
+  $('engineBadge').className = 'badge '+(live?'local':'demo');
+  $('engineBadge').title = state.useBackend ? 'Replies stream from /api/chat/stream on this origin' : 'Replies are simulated in this tab; no model is called';
+  $('composerHint').textContent = state.useBackend
+    ? (state.isDemoSession?'Demo session → ':'Live → ')+'/api/chat/stream. '+(m.kind==='local'?'Local model: prompts stay on the Ollama machine.':'Cloud model: prompts go to Groq, rate limits apply.')
+    : 'Demo engine: simulated in this tab, nothing sent anywhere. Unlock or start a demo session for real replies.';
+}
+function toggleModelMenu(force){
+  var menu=$('modelMenu'), open = force!=null ? force : !menu.classList.contains('open');
+  if(!open){ menu.classList.remove('open'); $('modelBtn').setAttribute('aria-expanded','false'); return; }
+  function group(kind,label){
+    var inGroup=MODELS.filter(function(m){return m.kind===kind;});
+    if(!inGroup.length) return '';
+    return '<div class="mm-label">'+label+'</div>' + inGroup.map(function(m){
+      return '<button class="model-opt'+(m.id===state.modelId?' on':'')+'" data-model="'+m.id+'" role="menuitem">'
+        + '<span class="r1"><span class="dot '+m.kind+'"></span>'+esc(m.name)
+        + '<span class="badge '+m.kind+'">'+esc(m.provider)+'</span>'
+        + (m.id===state.modelId?ic('check','sm'):'')+'</span>'
+        + '<p>'+esc(m.blurb)+'</p>'
+        + '<span class="cap-row">'+(m.caps||[]).map(function(c){ return '<span class="cap'+(c==='Private'?' priv':'')+'">'+esc(c)+'</span>'; }).join('')+'</span></button>';
+    }).join('');
+  }
+  var availNote = state.liveModels
+    ? 'Live list from the backend. Ollama: '+(state.ollamaOnline?'online':'offline')+'. Groq key: '+(state.hasGroqKey?'configured':'not configured')+'.'
+    : 'Demo list — sign in to load the backend model list. Availability depends on your Groq key and Ollama install.';
+  menu.innerHTML = group('cloud','Cloud — prompts leave this device') + group('local','Local — prompts stay on your machine')
+    + '<p class="note" style="margin:8px">'+esc(availNote)+' No speed claims here — measure it on your setup.</p>';
+  var r=$('modelBtn').getBoundingClientRect();
+  menu.style.left=Math.max(8,Math.min(r.left, window.innerWidth-388))+'px';
+  menu.style.top=(r.bottom+8)+'px';
+  menu.classList.add('open');
+  $('modelBtn').setAttribute('aria-expanded','true');
+  Array.prototype.forEach.call(menu.querySelectorAll('[data-model]'), function(b){
+    b.onclick=function(){
+      state.modelId=b.getAttribute('data-model');
+      var chat=activeChat(); if(chat) chat.model=state.modelId;
+      toggleModelMenu(false); renderModelBtn(); updateMeter();
+      var m=modelById(state.modelId);
+      toast(m.name+' · '+m.provider+(state.useBackend?'':' (demo engine still replying)'));
+    };
+  });
+}
+
+/* ================= Composer ================= */
+function autoGrow(){
+  var t=$('input'); t.style.height='auto'; t.style.height=Math.min(t.scrollHeight,180)+'px';
+}
+function updateMeter(){
+  var chat=activeChat(), model=modelById(state.modelId);
+  var attachTokens=state.attachments.reduce(function(n,a){ return n+estTokens(a.text); },0);
+  var used=(chat?chatTokens(chat):0)+estTokens($('input').value)+attachTokens;
+  var pct=Math.min(100, Math.round(used/model.ctx*1000)/10);
+  var chars=$('input').value.length;
+  $('meterText').textContent=chars.toLocaleString()+' chars · ~'+used.toLocaleString()+' / '+(model.ctx/1000)+'k tok est.';
+  var fill=$('meterFill'); fill.style.width=Math.max(1,pct)+'%';
+  fill.className='fill'+(pct>85?' hot':'');
+  $('sendBtn').disabled = state.streaming ? false : !$('input').value.trim();
+}
+function renderAttach(){
+  var row=$('attachRow');
+  if(!state.attachments.length){ row.className='attach-row'; row.innerHTML=''; return; }
+  row.className='attach-row show';
+  row.innerHTML=state.attachments.map(function(a,i){
+    var words=a.text.split(/\s+/).filter(Boolean).length;
+    return '<span class="attach-chip">'+ic('file','sm')+esc(a.name)
+      +' <span class="sz">· '+words.toLocaleString()+' words · ~'+estTokens(a.text).toLocaleString()+' tok</span>'
+      +'<button data-detach="'+i+'" aria-label="Remove '+esc(a.name)+'">'+ic('x','sm')+'</button></span>';
+  }).join('')
+    +'<span style="font-size:12px;color:var(--ink3);align-self:center">Read locally in your browser. Ask about '+(state.attachments.length===1?'it':'them')+' and the answer quotes the file.</span>';
+  Array.prototype.forEach.call(row.querySelectorAll('[data-detach]'), function(b){
+    b.onclick=function(){ var removed=state.attachments.splice(Number(b.getAttribute('data-detach')),1)[0];
+      renderAttach(); updateMeter(); toast('Removed '+removed.name); };
+  });
+}
+function cancelEdit(){
+  state.editingId=null; $('editBanner').classList.remove('show');
+}
+function titleFromPrompt(p){
+  var t=p.replace(/\s+/g,' ').trim();
+  if(t.length>46) t=t.slice(0,46).replace(/\s+\S*$/,'')+'…';
+  return t.charAt(0).toUpperCase()+t.slice(1);
+}
+
+function sendMessage(){
+  if(state.streaming) return;
+  var text=$('input').value.trim();
+  if(!text) return;
+  var chat=activeChat() || newChat(true);
+  if(state.editingId){
+    var idx=-1; chat.messages.forEach(function(m,i){ if(m.id===state.editingId) idx=i; });
+    if(idx>=0) chat.messages=chat.messages.slice(0,idx);
+    cancelEdit();
+  }
+  var userMsg={id:uid(), role:'user', content:text, ts:Date.now()};
+  if(state.attachments.length){
+    userMsg.docName=state.attachments.map(function(a){return a.name;}).join(', ');
+    userMsg.docText=state.attachments.map(function(a){ return '--- '+a.name+' ---\n'+a.text; }).join('\n\n');
+  }
+  chat.messages.push(userMsg);
+  if(chat.title==='New chat') chat.title=titleFromPrompt(text);
+  chat.model=state.modelId; chat.mode=state.modeId;
+  $('input').value=''; autoGrow();
+  state.attachments=[]; renderAttach();
+  renderFolders(); renderChatList(); renderThread(); updateMeter();
+  streamReply(chat, text);
+}
+function regenerate(){
+  var chat=activeChat(); if(!chat || state.streaming) return;
+  if(state.useBackend){ toast('Regenerate is not supported by the backend — send a follow-up like "try again, shorter"'); return; }
+  var lastUser=null;
+  for(var i=chat.messages.length-1;i>=0;i--){ if(chat.messages[i].role==='user'){ lastUser=chat.messages[i]; break; } }
+  if(!lastUser) return;
+  if(chat.messages[chat.messages.length-1].role==='assistant') chat.messages.pop();
+  renderThread();
+  streamReply(chat, lastUser.content);
+}
+function setStreaming(on){
+  state.streaming=on;
+  var b=$('sendBtn');
+  b.innerHTML=ic(on?'stop':'send');
+  b.className=on?'stop':'';
+  b.setAttribute('aria-label', on?'Stop generating':'Send message');
+  updateMeter();
+}
+function stopStreaming(){
+  state.stopStream=true;
+  if(state.abortStream){ try{ state.abortStream.abort(); }catch(e){} }
+}
+function paintAssistant(chat, assistant){
+  var wrap=$('thread').querySelector('[data-msg="'+assistant.id+'"]');
+  if(!wrap){ renderThread(); return; }
+  var tmp=document.createElement('div');
+  tmp.innerHTML=msgHtml(assistant, chat);
+  wrap.replaceWith(tmp.firstChild);
+  bindMsgActions($('thread'));
+}
+function streamReply(chat, prompt){
+  var assistant={id:uid(), role:'assistant', content:'', ts:Date.now(), model:state.modelId,
+    demo:!state.useBackend, viaDemo:state.useBackend&&state.isDemoSession, searching:false, sources:null};
+  chat.messages.push(assistant);
+  renderThread(); setStreaming(true); state.stopStream=false;
+  function finish(){
+    assistant.searching=false;
+    setStreaming(false); renderThread(); renderChatList(); updateMeter();
+    if(state.panelTab==='settings') renderPanel();
+  }
+  function streamText(full){
+    var tokens=full.split(/(\s+)/), i=0;
+    state.streamTimer=setInterval(function(){
+      if(state.stopStream){
+        clearInterval(state.streamTimer);
+        assistant.content += (assistant.content?' ':'')+'\n\n*Stopped.*';
+        finish(); return;
+      }
+      var chunk='';
+      for(var n=0;n<4 && i<tokens.length;n++){ chunk+=tokens[i]; i++; }
+      assistant.content+=chunk;
+      paintAssistant(chat, assistant);
+      scrollBottom(false);
+      if(i>=tokens.length){ clearInterval(state.streamTimer); finish(); }
+    }, 24);
+  }
+  if(state.useBackend){
+    streamBackendReply(chat, prompt, assistant, finish);
+  } else {
+    setTimeout(function(){ if(!state.stopStream) streamText(demoReply(prompt, chat)); else finish(); }, 420);
+  }
+}
+</script>
+<script>
+/* ================= Backend wiring (same-origin Render API) =================
+   Auth: POST /api/auth/login | /api/auth/demo -> {success,token}
+         GET  /api/auth/status, POST /api/auth/logout (Bearer)
+   Data: GET /api/models, GET/POST /api/conversations,
+         GET /api/conversations/:id/messages, DELETE /api/conversations/:id
+   Chat: POST /api/chat/stream (SSE)
+   Any failure to reach/parse the API leaves the labelled demo engine in
+   charge — the page never fakes a live reply. */
+var TOKEN_KEY='localmind_token', DEMO_KEY='localmind_is_demo';
+function storeToken(token, isDemo){
+  state.authToken=token||null; state.isDemoSession=!!isDemo;
+  try{
+    if(token){ sessionStorage.setItem(TOKEN_KEY, token); sessionStorage.setItem(DEMO_KEY, isDemo?'1':'0'); }
+    else { sessionStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(DEMO_KEY); }
+  }catch(e){ /* storage unavailable: token lives in memory for this page */ }
+}
+function readStoredToken(){
+  try{
+    var t=sessionStorage.getItem(TOKEN_KEY);
+    if(t){ state.authToken=t; state.isDemoSession=sessionStorage.getItem(DEMO_KEY)==='1'; }
+  }catch(e){}
+}
+function apiFetch(path, opts){
+  opts=opts||{};
+  var headers={'Content-Type':'application/json'};
+  if(state.authToken) headers['Authorization']='Bearer '+state.authToken;
+  var ctrl=('AbortController' in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ ctrl.abort(); }, opts.timeout||20000):null;
+  return fetch(path,{method:opts.method||'GET',headers:headers,
+      body:opts.body!=null?JSON.stringify(opts.body):undefined,
+      signal:ctrl?ctrl.signal:undefined})
+    .then(function(r){
+      if(timer) clearTimeout(timer);
+      return r.text().then(function(text){
+        var data=null;
+        try{ data=text?JSON.parse(text):null; }catch(e){}
+        if(!r.ok){
+          var msg=(data&&(data.error||data.message))||('HTTP '+r.status);
+          var err=new Error(typeof msg==='string'?msg:'HTTP '+r.status);
+          err.status=r.status; throw err;
+        }
+        if(data==null) throw new Error('Unexpected response from the backend');
+        return data;
+      });
+    }, function(err){
+      if(timer) clearTimeout(timer);
+      if(err && err.name==='AbortError') throw new Error('the backend took too long to respond');
+      throw new Error('could not reach the backend');
+    });
+}
+function handleAuthExpiry(err){
+  if(err && err.status===401 && state.useBackend){
+    storeToken(null,false);
+    lockToGate('Session expired — unlock again to continue');
+    return true;
+  }
+  return false;
+}
+function providerLabel(provider, kind){
+  var pr=String(provider||'').trim();
+  if(/groq/i.test(pr)) return 'Groq cloud';
+  if(/ollama/i.test(pr)) return 'Ollama local';
+  if(!pr) return kind==='local'?'Ollama local':'Cloud model';
+  return pr.charAt(0).toUpperCase()+pr.slice(1);
+}
+function loadBackendModels(){
+  return apiFetch('/api/models').then(function(data){
+    var list=(data&&data.models)||[];
+    state.ollamaOnline=!!(data&&data.ollamaOnline);
+    state.hasGroqKey=!!(data&&data.hasGroqKey);
+    if(!Array.isArray(list)||!list.length) return false;
+    MODELS=list.map(function(m){
+      var provider=String(m.provider||'');
+      var kind=/ollama|local/i.test(provider)||/^ollama/i.test(String(m.id||''))?'local':'cloud';
+      var caps=[kind==='local'?'Private':'Cloud'];
+      if(kind==='local'&&!state.ollamaOnline) caps.push('Ollama offline');
+      if(kind==='cloud'&&!state.hasGroqKey) caps.push('No Groq key');
+      return {id:String(m.id), name:cleanModelName(m.name)||String(m.id),
+        provider:providerLabel(provider,kind), kind:kind,
+        ctx:Number(m.context||m.contextLength||m.ctx)||(kind==='local'?32000:128000),
+        caps:caps,
+        blurb:kind==='local'
+          ? 'Runs on your machine through Ollama'+(state.ollamaOnline?'.':', which is currently offline.')
+          : 'Hosted model. Prompts are sent to the provider; rate limits apply.'+(state.hasGroqKey?'':' No Groq key is configured on the server.')};
+    });
+    state.liveModels=true;
+    var ids=MODELS.map(function(m){return m.id;});
+    if(ids.indexOf(state.modelId)<0) state.modelId=MODELS[0].id;
+    if(ids.indexOf(state.defaultModelId)<0) state.defaultModelId=state.modelId;
+    return true;
+  });
+}
+function parseTs(v){
+  if(typeof v==='number') return v<1e12?v*1000:v;
+  var t=Date.parse(v||''); return isNaN(t)?Date.now():t;
+}
+function mapConversation(c){
+  return {id:String(c.id), title:c.title||'Untitled chat',
+    folder:c.folder||'Work', tags:Array.isArray(c.tags)?c.tags:[],
+    pinned:!!c.pinned, model:c.model||state.modelId, mode:c.mode||'general',
+    created:parseTs(c.createdAt||c.created_at||c.updatedAt||c.updated_at),
+    messages:[], backend:true, loaded:false};
+}
+function loadBackendConversations(){
+  return apiFetch('/api/conversations').then(function(data){
+    var list=Array.isArray(data)?data:(data.conversations||data.items||[]);
+    state.chats=list.map(mapConversation);
+    state.activeId=state.chats.length?state.chats[0].id:null;
+    return state.chats.length;
+  });
+}
+function loadBackendMessages(chat){
+  chat.loading=true;
+  return apiFetch('/api/conversations/'+encodeURIComponent(chat.id)+'/messages')
+    .then(function(data){
+      var list=Array.isArray(data)?data:(data.messages||data.items||[]);
+      chat.messages=list.filter(function(m){return m&&(m.role==='user'||m.role==='assistant');})
+        .map(function(m){
+          return {id:String(m.id||uid()), role:m.role,
+            content:String(m.content!=null?m.content:(m.text||'')),
+            ts:parseTs(m.createdAt||m.created_at||m.ts),
+            model:m.model||chat.model||null, demo:false};
+        });
+      chat.loaded=true; chat.loading=false;
+      if(state.activeId===chat.id){ renderThread(); updateMeter(); }
+      renderChatList();
+    })
+    .catch(function(err){
+      chat.loading=false;
+      if(handleAuthExpiry(err)) return;
+      toast('Could not load messages ('+err.message+') — tap the chat to retry');
+    });
+}
+function ensureBackendConversation(chat, prompt){
+  if(chat.backend) return Promise.resolve(chat);
+  var title=chat.title&&chat.title!=='New chat'?chat.title:titleFromPrompt(prompt);
+  return apiFetch('/api/conversations',{method:'POST',body:{id:chat.id,title:title}})
+    .then(function(data){
+      var created=(data&&data.conversation)||data||{};
+      if(created.id && String(created.id)!==chat.id){
+        var wasActive=state.activeId===chat.id;
+        chat.id=String(created.id);
+        if(wasActive) state.activeId=chat.id;
+      }
+      if(created.title) chat.title=created.title;
+      chat.backend=true; chat.loaded=true;
+      renderChatList();
+      return chat;
+    });
+}
+function systemPromptForBackend(){
+  var sys=state.systemPrompt;
+  if(state.memoryOn&&state.memory.length){
+    sys+='\n\nNotes about the user:\n'+state.memory.map(function(n){return '- '+n.text;}).join('\n');
+  }
+  return sys;
+}
+function streamBackendReply(chat, prompt, assistant, finish){
+  var lastUser=null;
+  for(var i=chat.messages.length-1;i>=0;i--){
+    if(chat.messages[i].role==='user'){ lastUser=chat.messages[i]; break; }
+  }
+  var message=prompt;
+  if(lastUser&&lastUser.docText){
+    message=prompt+'\n\n[Attached document: '+(lastUser.docName||'file')+']\n'+lastUser.docText.slice(0,20000);
+  }
+  ensureBackendConversation(chat, prompt).then(function(){
+    var ctrl=('AbortController' in window)?new AbortController():null;
+    state.abortStream=ctrl;
+    var headers={'Content-Type':'application/json'};
+    if(state.authToken) headers['Authorization']='Bearer '+state.authToken;
+    return fetch('/api/chat/stream',{method:'POST',headers:headers,
+      signal:ctrl?ctrl.signal:undefined,
+      body:JSON.stringify({conversationId:chat.id,message:message,model:state.modelId,
+        webSearch:state.webSearch,systemPrompt:systemPromptForBackend()})});
+  }).then(function(r){
+    if(!r.ok){
+      return r.text().then(function(text){
+        var data=null; try{ data=JSON.parse(text); }catch(e){}
+        var err=new Error((data&&(data.error||data.message))||('HTTP '+r.status));
+        err.status=r.status; throw err;
+      });
+    }
+    var ctype=(r.headers.get('content-type')||'').toLowerCase();
+    if(ctype.indexOf('application/json')>=0||!r.body||!r.body.getReader){
+      return r.text().then(function(text){
+        var data=null; try{ data=JSON.parse(text); }catch(e){}
+        if(data&&data.error) throw new Error(String(data.error));
+        var reply=data?(data.reply||data.content||data.message||data.text||''):text;
+        if(reply) assistant.content=String(reply);
+        paintAssistant(chat, assistant);
+      });
+    }
+    var reader=r.body.getReader(), decoder=new TextDecoder(), buffer='';
+    function handleEvent(raw){
+      var line=raw.trim();
+      if(line.indexOf('data:')!==0) return;
+      var payload=line.slice(5).trim();
+      if(!payload||payload==='[DONE]') return;
+      var ev=null; try{ ev=JSON.parse(payload); }catch(e){ return; }
+      if(!ev||typeof ev!=='object') return;
+      if(ev.error) throw new Error(typeof ev.error==='string'?ev.error:(ev.error.message||'The model returned an error'));
+      if(ev.searching){ assistant.searching=true; paintAssistant(chat, assistant); return; }
+      if(ev.searchResultsCount!=null||ev.searchSources){
+        assistant.searching=false;
+        assistant.searchCount=ev.searchResultsCount||null;
+        if(Array.isArray(ev.searchSources)) assistant.sources=ev.searchSources;
+        paintAssistant(chat, assistant); return;
+      }
+      if(ev.titleUpdated){
+        var t=typeof ev.titleUpdated==='string'?ev.titleUpdated:(ev.titleUpdated.title||ev.title);
+        if(t){ chat.title=String(t); renderChatList(); }
+        return;
+      }
+      if(ev.done) return;
+      var delta=null;
+      var keys=['chunk','content','token','text','delta','reply'];
+      for(var k=0;k<keys.length;k++){
+        if(ev[keys[k]]!=null){ delta=ev[keys[k]]; break; }
+      }
+      if(delta&&typeof delta==='object') delta=delta.content||delta.text||'';
+      if(typeof delta==='string'&&delta){
+        assistant.searching=false;
+        assistant.content+=delta;
+        paintAssistant(chat, assistant);
+        scrollBottom(false);
+      }
+    }
+    function pump(){
+      if(state.stopStream&&state.abortStream){ state.abortStream.abort(); }
+      return reader.read().then(function(res){
+        if(res.done){
+          buffer.split(/\r?\n/).forEach(handleEvent);
+          return;
+        }
+        buffer+=decoder.decode(res.value,{stream:true});
+        var lines=buffer.split(/\r?\n/);
+        buffer=lines.pop();
+        lines.forEach(handleEvent);
+        return pump();
+      });
+    }
+    return pump();
+  }).then(function(){
+    state.abortStream=null;
+    if(state.stopStream&&assistant.content) assistant.content+='\n\n*Stopped.*';
+    if(!assistant.content&&!state.stopStream){
+      assistant.error='The backend finished without sending a reply.';
+      assistant.retryPrompt=prompt;
+    }
+    finish();
+  }).catch(function(err){
+    state.abortStream=null;
+    if(state.stopStream||(err&&err.name==='AbortError')){
+      if(assistant.content) assistant.content+='\n\n*Stopped.*';
+      else { chat.messages=chat.messages.filter(function(m){return m.id!==assistant.id;}); }
+      finish(); return;
+    }
+    if(handleAuthExpiry(err)){ finish(); return; }
+    if(assistant.content){
+      assistant.content+='\n\n*Connection interrupted: '+err.message+'*';
+    } else {
+      assistant.error='Request to /api/chat/stream failed: '+err.message+'.';
+      assistant.retryPrompt=prompt;
+    }
+    finish();
+  });
+}
+</script>
+<script>
+/* ================= Side panel ================= */
+var PANEL_TITLES={modes:'Assistant modes',prompts:'Prompt library',memory:'Memory notes',settings:'Settings & usage'};
+function openPanel(tab){
+  if(tab) state.panelTab=tab;
+  $('panel').classList.add('open'); renderPanel();
+}
+function closePanel(){ $('panel').classList.remove('open'); }
+function usageStats(){
+  var msgs=0, tokens=0, byModel={};
+  state.chats.forEach(function(c){
+    msgs+=c.messages.length; tokens+=chatTokens(c);
+    c.messages.forEach(function(m){ if(m.role==='assistant'&&m.model) byModel[m.model]=(byModel[m.model]||0)+1; });
+  });
+  return {chats:state.chats.length, msgs:msgs, tokens:tokens, byModel:byModel};
+}
+function renderPanel(){
+  $('panelTitle').textContent=PANEL_TITLES[state.panelTab];
+  Array.prototype.forEach.call($('panelTabs').querySelectorAll('button'), function(b){
+    b.className=b.getAttribute('data-tab')===state.panelTab?'on':'';
+  });
+  var body=$('panelBody'), chat=activeChat();
+  if(state.panelTab==='modes'){
+    body.innerHTML='<p class="note">One system replaces the old personas + templates split: each mode sets how LocalMind answers and carries its own starter templates.</p><div style="height:12px"></div>'
+      + MODES.map(function(m){
+        return '<div class="mode-card'+(m.id===state.modeId?' on':'')+'" data-mode-card="'+m.id+'" role="button" tabindex="0">'
+          + '<b>'+esc(m.name)+(m.id===state.modeId?'<span class="badge local">Active</span>':'')+'</b><p>'+esc(m.desc)+'</p>'
+          + '<div class="template-row">'+m.templates.map(function(t,i){return '<button data-template="'+m.id+':'+i+'">'+esc(t.length>44?t.slice(0,44)+'…':t)+'</button>';}).join('')+'</div></div>';
+      }).join('');
+    Array.prototype.forEach.call(body.querySelectorAll('[data-mode-card]'), function(card){
+      card.onclick=function(e){ if(e.target.closest('[data-template]')) return; setMode(card.getAttribute('data-mode-card')); };
+      card.onkeydown=function(e){ if(e.key==='Enter') setMode(card.getAttribute('data-mode-card')); };
+    });
+    Array.prototype.forEach.call(body.querySelectorAll('[data-template]'), function(b){
+      b.onclick=function(){
+        var parts=b.getAttribute('data-template').split(':'), m=modeById(parts[0]);
+        setMode(m.id,true);
+        $('input').value=m.templates[Number(parts[1])]; autoGrow(); updateMeter(); closePanel(); $('input').focus();
+      };
+    });
+  }
+  if(state.panelTab==='prompts'){
+    body.innerHTML='<div class="row-btns" style="margin-bottom:12px"><button class="btn soft sm" id="addPromptBtn">'+ic('plus','sm')+'New prompt</button></div>'
+      + (state.prompts.length ? '' : '<div class="empty-state"><b>No prompts yet</b>Save a prompt you reuse — a retro opener, a stakeholder update — and insert it in one tap.</div><div style="height:10px"></div>')
+      + state.prompts.map(function(p){
+        return '<div class="prompt-item"><b>'+esc(p.title)+'</b>'+(p.custom?' <span class="badge neutral">Yours</span>':'')
+          + '<p>'+esc(p.body)+'</p><div class="row-btns">'
+          + '<button class="btn ghost sm" data-use-prompt="'+p.id+'">Use in composer</button>'
+          + (p.custom?'<button class="btn danger sm" data-del-prompt="'+p.id+'">Delete</button>':'')
+          + '</div></div>';
+      }).join('')
+      + '<p class="note">Prompts live in this tab. Export your workspace from Settings to keep them.</p>';
+    $('addPromptBtn').onclick=function(){
+      openModal({title:'New prompt', fields:[
+        {id:'title',label:'Title',placeholder:'e.g. Weekly review'},
+        {id:'body',label:'Prompt text',type:'textarea',placeholder:'Write the reusable prompt…'}],
+        confirm:'Save prompt',
+        onConfirm:function(v){ if(!v.title.trim()||!v.body.trim()){ toast('Add a title and prompt text'); return false; }
+          state.prompts.unshift({id:uid(),title:v.title.trim(),body:v.body.trim(),custom:true}); renderPanel(); toast('Prompt saved'); }});
+    };
+    Array.prototype.forEach.call(body.querySelectorAll('[data-use-prompt]'), function(b){
+      b.onclick=function(){
+        var p=null; state.prompts.forEach(function(x){ if(x.id===b.getAttribute('data-use-prompt')) p=x; });
+        if(p){ $('input').value=p.body; autoGrow(); updateMeter(); closePanel(); $('input').focus(); }
+      };
+    });
+    Array.prototype.forEach.call(body.querySelectorAll('[data-del-prompt]'), function(b){
+      b.onclick=function(){ state.prompts=state.prompts.filter(function(x){return x.id!==b.getAttribute('data-del-prompt');}); renderPanel(); toast('Prompt deleted'); };
+    });
+  }
+  if(state.panelTab==='memory'){
+    body.innerHTML=(state.memoryOn ? '' : '<p class="note" style="border-color:var(--amber);background:var(--amber-soft)"><b>Memory is off.</b> Notes below are kept, but they are not sent with backend requests until you turn memory back on in Settings.</p><div style="height:10px"></div>')
+      + (state.memory.length ? '' : '<div class="empty-state"><b>Nothing remembered yet</b>Add a note below — how you like answers formatted, your role, your current goal.</div><div style="height:10px"></div>')
+      + '<p class="note">What LocalMind remembers about you in this workspace. Edit or delete anything — you are in control. Notes are sent with backend requests only while memory is on.</p><div style="height:12px"></div>'
+      + state.memory.map(function(n){
+        return '<div class="memory-item"><p>'+esc(n.text)+'</p><div class="row-btns">'
+          + '<button class="btn ghost sm" data-edit-mem="'+n.id+'">Edit</button>'
+          + '<button class="btn danger sm" data-del-mem="'+n.id+'">Forget</button></div></div>';
+      }).join('')
+      + '<div class="field"><label for="newMemory">Add a memory note</label>'
+      + '<textarea id="newMemory" placeholder="e.g. Prefer answers with a short summary first"></textarea></div>'
+      + '<div style="height:10px"></div><button class="btn primary" id="addMemoryBtn">Remember this</button>';
+    $('addMemoryBtn').onclick=function(){
+      var v=$('newMemory').value.trim(); if(!v){ toast('Write the note first'); return; }
+      state.memory.push({id:uid(),text:v}); renderPanel(); toast('Memory note added');
+    };
+    Array.prototype.forEach.call(body.querySelectorAll('[data-edit-mem]'), function(b){
+      b.onclick=function(){
+        var n=null; state.memory.forEach(function(x){ if(x.id===b.getAttribute('data-edit-mem')) n=x; });
+        openModal({title:'Edit memory note', fields:[{id:'text',label:'Note',type:'textarea',value:n.text}], confirm:'Save note',
+          onConfirm:function(v){ if(!v.text.trim()) return false; n.text=v.text.trim(); renderPanel(); toast('Memory updated'); }});
+      };
+    });
+    Array.prototype.forEach.call(body.querySelectorAll('[data-del-mem]'), function(b){
+      b.onclick=function(){ state.memory=state.memory.filter(function(x){return x.id!==b.getAttribute('data-del-mem');}); renderPanel(); toast('Forgotten'); };
+    });
+  }
+  if(state.panelTab==='settings'){
+    var u=usageStats(), model=modelById(state.modelId);
+    var modelRows=Object.keys(u.byModel).map(function(id){
+      var m=modelById(id); return '<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px"><span>'+esc(m.name)+' <span class="badge '+m.kind+'">'+esc(m.provider)+'</span></span><b>'+u.byModel[id]+' replies</b></div>';
+    }).join('') || '<p style="font-size:13px;color:var(--ink3)">No replies yet.</p>';
+    body.innerHTML=
+      '<h3>Usage in this tab</h3><div class="stat-grid">'
+      + '<div class="stat"><b>'+u.chats+'</b><span>chats</span></div>'
+      + '<div class="stat"><b>'+u.msgs+'</b><span>messages</span></div>'
+      + '<div class="stat"><b>~'+u.tokens.toLocaleString()+'</b><span>estimated tokens</span></div>'
+      + '<div class="stat"><b>'+state.docsAttached+'</b><span>documents read</span></div></div>'
+      + '<div style="margin-top:10px">'+modelRows+'</div>'
+      + '<h3>Profile &amp; defaults</h3>'
+      + '<div class="field"><label for="setName">Display name</label><input id="setName" value="'+esc(state.user.name)+'" placeholder="e.g. Balaji" maxlength="40"></div>'
+      + '<div style="height:10px"></div><div class="row-btns"><button class="btn ghost sm" id="saveNameBtn">'+ic('user','sm')+'Save name</button></div>'
+      + '<div style="height:12px"></div>'
+      + '<div class="field"><label for="defModel">Default model for new chats</label><select id="defModel">'
+      + MODELS.map(function(m){ return '<option value="'+m.id+'"'+(m.id===state.defaultModelId?' selected':'')+'>'+esc(m.name)+' — '+esc(m.provider)+'</option>'; }).join('')
+      + '</select></div><div style="height:10px"></div>'
+      + '<div class="field"><label for="defMode">Default mode for new chats</label><select id="defMode">'
+      + MODES.map(function(m){ return '<option value="'+m.id+'"'+(m.id===state.defaultModeId?' selected':'')+'>'+esc(m.name)+'</option>'; }).join('')
+      + '</select></div>'
+      + '<div class="switch-row"><div class="txt"><b>Memory</b><p>When on, your memory notes are included with backend requests. The demo engine never sends anything either way.</p></div>'
+      + '<button class="toggle-btn'+(state.memoryOn?' on':'')+'" id="memoryToggle" aria-pressed="'+state.memoryOn+'"><span class="sw"></span>'+(state.memoryOn?'On':'Off')+'</button></div>'
+      + '<h3>Current chat</h3>'
+      + (chat ? '<div class="field"><label for="chatFolder">Folder</label><select id="chatFolder">'
+          + state.folders.map(function(f){return '<option'+(f===chat.folder?' selected':'')+'>'+esc(f)+'</option>';}).join('')
+          + '</select></div><div style="height:10px"></div>'
+          + '<div class="field"><label for="chatTags">Tags (comma separated)</label><input id="chatTags" value="'+esc(chat.tags.join(', '))+'" placeholder="scrum, jira, interview"></div>'
+          + '<div style="height:10px"></div><div class="row-btns"><button class="btn ghost sm" id="saveChatMeta">Save folder &amp; tags</button>'
+          + '<button class="btn ghost sm" id="pinChatBtn">'+(chat.pinned?'Unpin chat':'Pin chat')+'</button></div>'
+        : '<p class="note">No chat selected.</p>')
+      + '<h3>Model behaviour</h3>'
+      + '<div class="field"><label for="sysPrompt">System instructions ('+esc(modeById(state.modeId).name)+' mode)</label>'
+      + '<textarea id="sysPrompt">'+esc(state.systemPrompt)+'</textarea></div>'
+      + '<div style="height:12px"></div>'
+      + '<div class="field"><label for="tempRange">Temperature: <span id="tempVal">'+state.temperature.toFixed(2)+'</span> <span style="color:var(--ink3);font-weight:400">(lower = steadier, higher = more varied)</span></label>'
+      + '<input type="range" id="tempRange" min="0" max="1.5" step="0.05" value="'+state.temperature+'"></div>'
+      + '<div class="switch-row"><div class="txt"><b>Backend connection</b><p>'
+      + (state.useBackend
+          ? (state.isDemoSession?'Demo session on the backend. ':'Signed in to the backend. ')
+            +'Replies stream from /api/chat/stream; Ollama '+(state.ollamaOnline?'online':'offline')
+            +', Groq key '+(state.hasGroqKey?'configured':'not configured')+'. Lock to sign out.'
+          : 'No backend session — the labelled demo engine is replying in this tab. Unlock with your password or start a demo session from the entry screen.')
+      + '</p></div>'
+      + '<span class="badge '+(state.useBackend&&!state.isDemoSession?'local':'demo')+'"><span class="status-dot '+(state.useBackend&&!state.isDemoSession?'live':'demo')+'"></span>'
+      + (state.useBackend?(state.isDemoSession?'Demo session':'Live'):'Demo engine')+'</span></div>'
+      + '<div class="switch-row"><div class="txt"><b>Web search</b><p>Needs the backend. The demo engine will tell you it cannot browse rather than inventing sources.</p></div>'
+      + '<button class="toggle-btn'+(state.webSearch?' on':'')+'" id="webToggle2" aria-pressed="'+state.webSearch+'"><span class="sw"></span>'+(state.webSearch?'On':'Off')+'</button></div>'
+      + '<h3>Data</h3>'
+      + '<p class="note">'
+      + (state.useBackend?'Conversations are saved on the backend. Prompts, memory notes, folders and tags live in this tab — export a backup to keep those.'
+                          :'Demo data lives in this tab only — closing it clears chats, prompts and memory. Export a backup to keep everything, import it later to restore.')
+      + ' Current model: <b>'+esc(model.name)+'</b> via <b>'+esc(model.provider)+'</b> — '
+      + (model.kind==='local'?'prompts stay on the machine running Ollama.':'prompts are sent to Groq when signed in.')
+      + '</p>'
+      + '<div style="height:10px"></div><div class="row-btns">'
+      + '<button class="btn ghost sm" id="exportAllBtn">'+ic('download','sm')+'Export workspace (JSON)</button>'
+      + '<button class="btn ghost sm" id="importAllBtn">'+ic('upload','sm')+'Import backup</button>'
+      + '<input type="file" id="importFile" accept=".json,application/json" hidden></div>'
+      + '<h3>Keyboard shortcuts</h3><div class="kbd-list">'
+      + '<div><span>Command palette</span><span><span class="kbd">Ctrl</span> <span class="kbd">K</span></span></div>'
+      + '<div><span>New chat</span><span><span class="kbd">Ctrl</span> <span class="kbd">Shift</span> <span class="kbd">O</span></span></div>'
+      + '<div><span>Send message</span><span class="kbd">Enter</span></div>'
+      + '<div><span>New line</span><span><span class="kbd">Shift</span> <span class="kbd">Enter</span></span></div>'
+      + '<div><span>Toggle panel</span><span><span class="kbd">Ctrl</span> <span class="kbd">.</span></span></div>'
+      + '<div><span>Search in this chat</span><span><span class="kbd">Ctrl</span> <span class="kbd">F</span></span></div>'
+      + '<div><span>Close dialogs</span><span class="kbd">Esc</span></div></div>'
+      + '<div style="height:12px"></div><button class="btn ghost sm" id="shortcutsBtn">'+ic('help','sm')+'All keyboard shortcuts</button>';
+    $('saveNameBtn').onclick=function(){
+      state.user.name=$('setName').value.trim();
+      $('userName').textContent=state.user.name||'Guest';
+      $('userAvatar').textContent=(state.user.name?state.user.name.charAt(0).toUpperCase():'G');
+      var c=activeChat(); if(c && !c.messages.length) renderThread();
+      toast(state.user.name ? 'Name saved — hello, '+state.user.name.split(' ')[0] : 'Name cleared');
+    };
+    $('defModel').onchange=function(){ state.defaultModelId=this.value;
+      toast('New chats will start on '+modelById(this.value).name+' ('+modelById(this.value).provider+')'); };
+    $('defMode').onchange=function(){ state.defaultModeId=this.value;
+      toast('New chats will start in '+modeById(this.value).name+' mode'); };
+    $('memoryToggle').onclick=function(){ state.memoryOn=!state.memoryOn; renderPanel();
+      toast(state.memoryOn?'Memory on — notes go with backend requests':'Memory off — notes stay in this tab only'); };
+    if(chat){
+      $('saveChatMeta').onclick=function(){
+        chat.folder=$('chatFolder').value;
+        chat.tags=$('chatTags').value.split(',').map(function(t){return t.trim().toLowerCase();}).filter(Boolean).slice(0,6);
+        renderFolders(); renderChatList(); toast('Folder and tags saved');
+      };
+      $('pinChatBtn').onclick=function(){ chat.pinned=!chat.pinned; renderFolders(); renderChatList(); renderPanel(); };
+    }
+    $('sysPrompt').oninput=function(){ state.systemPrompt=this.value; updateMeter(); };
+    $('tempRange').oninput=function(){ state.temperature=Number(this.value); $('tempVal').textContent=state.temperature.toFixed(2); };
+    $('webToggle2').onclick=function(){ setWebSearch(!state.webSearch); renderPanel(); };
+    $('shortcutsBtn').onclick=openShortcuts;
+    $('exportAllBtn').onclick=exportWorkspace;
+    $('importAllBtn').onclick=function(){ $('importFile').click(); };
+    $('importFile').onchange=function(){ if(this.files[0]) importWorkspace(this.files[0]); this.value=''; };
+  }
+}
+function setWebSearch(on){
+  state.webSearch=on;
+  var b=$('webToggle');
+  b.className='toggle-btn'+(on?' on':'');
+  b.setAttribute('aria-pressed', String(on));
+  b.innerHTML=ic('globe')+'<span class="lbl">Web</span><span class="sw"></span>';
+  if(on && !state.useBackend) toast('Web search needs a backend session — demo replies will say so');
+}
+
+/* ================= Modal ================= */
+var modalConfirm=null;
+function openModal(opts){
+  var box=$('modalBox');
+  box.className='modal'+(opts.wide?' wide':'');
+  var fields=(opts.fields||[]).map(function(f){
+    var input = f.type==='textarea'
+      ? '<textarea id="mf-'+f.id+'" placeholder="'+esc(f.placeholder||'')+'">'+esc(f.value||'')+'</textarea>'
+      : '<input id="mf-'+f.id+'" type="text" value="'+esc(f.value||'')+'" placeholder="'+esc(f.placeholder||'')+'">';
+    return '<div class="field" style="margin-bottom:12px"><label for="mf-'+f.id+'">'+esc(f.label)+'</label>'+input+'</div>';
+  }).join('');
+  box.innerHTML='<h2>'+esc(opts.title)+'</h2>'
+    + (opts.sub?'<p class="sub">'+esc(opts.sub)+'</p>':'')
+    + (opts.html||'') + fields
+    + '<div class="actions"><button class="btn ghost" id="modalCancel">Cancel</button>'
+    + (opts.confirm?'<button class="btn '+(opts.danger?'danger':'primary')+'" id="modalOk" style="width:auto">'+esc(opts.confirm)+'</button>':'')
+    + '</div>';
+  $('overlay').classList.add('open');
+  modalConfirm=opts.onConfirm||null;
+  $('modalCancel').textContent=opts.cancelLabel||'Cancel';
+  $('modalCancel').onclick=closeModal;
+  if(opts.confirm){
+    $('modalOk').onclick=function(){
+      var values={};
+      (opts.fields||[]).forEach(function(f){ values[f.id]=$('mf-'+f.id).value; });
+      if(!modalConfirm || modalConfirm(values)!==false) closeModal();
+    };
+  }
+  var first=box.querySelector('input,textarea');
+  if(first) setTimeout(function(){ first.focus(); if(first.select) first.select(); },30);
+  if(opts.onOpen) opts.onOpen(box);
+}
+function closeModal(){ $('overlay').classList.remove('open'); modalConfirm=null; }
+$('overlay').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+
+/* ================= Command palette ================= */
+var paletteItems=[], paletteSel=0;
+function paletteData(q){
+  q=q.trim().toLowerCase();
+  var items=[];
+  items.push({label:'New chat', hint:'Ctrl Shift O', icon:'plus', run:function(){ newChat(); }});
+  items.push({label:'Assistant modes', hint:'Panel', icon:'spark', run:function(){ openPanel('modes'); }});
+  items.push({label:'Prompt library', hint:'Panel', icon:'book', run:function(){ openPanel('prompts'); }});
+  items.push({label:'Memory notes', hint:'Panel', icon:'brain', run:function(){ openPanel('memory'); }});
+  items.push({label:'Settings & usage', hint:'Panel', icon:'sliders', run:function(){ openPanel('settings'); }});
+  items.push({label:'Export current chat (Markdown)', hint:'Download', icon:'download', run:exportChatMd});
+  items.push({label:'Clean reading view', hint:'Chat', icon:'printer', run:printView});
+  items.push({label:'Toggle light / dark', hint:'Theme', icon:'moon', run:toggleTheme});
+  items.push({label:'Search in this chat', hint:'Ctrl F', icon:'search', run:openChatSearch});
+  items.push({label:'Keyboard shortcuts', hint:'Help', icon:'help', run:openShortcuts});
+  items.push({label:'Branch from last message', hint:'New chat', icon:'branch', run:function(){
+    var c=activeChat(); if(c && c.messages.length) branchFromMessage(c, c.messages[c.messages.length-1]);
+    else toast('Send a message first, then branch from it'); }});
+  state.chats.forEach(function(c){ items.push({label:c.title, hint:c.folder, icon:'msg', run:function(){ selectChat(c.id); }}); });
+  state.prompts.forEach(function(p){ items.push({label:'Prompt: '+p.title, hint:'Insert', icon:'book', run:function(){ $('input').value=p.body; autoGrow(); updateMeter(); $('input').focus(); }}); });
+  MODES.forEach(function(m){ items.push({label:'Mode: '+m.name, hint:'Switch', icon:'spark', run:function(){ setMode(m.id); }}); });
+  MODELS.forEach(function(m){ items.push({label:'Model: '+m.name, hint:m.provider, icon:'sliders', run:function(){ state.modelId=m.id; var c=activeChat(); if(c)c.model=m.id; renderModelBtn(); updateMeter(); }}); });
+  if(q) items=items.filter(function(i){ return (i.label+' '+i.hint).toLowerCase().indexOf(q)>=0; });
+  return items.slice(0,14);
+}
+function renderPalette(){
+  paletteItems=paletteData($('paletteInput').value);
+  if(paletteSel>=paletteItems.length) paletteSel=0;
+  $('paletteList').innerHTML=paletteItems.length
+    ? paletteItems.map(function(i,idx){ return '<button class="pal-item'+(idx===paletteSel?' sel':'')+'" data-pal="'+idx+'">'+ic(i.icon)+'<span>'+esc(i.label)+'</span><small>'+esc(i.hint)+'</small></button>'; }).join('')
+    : '<div class="empty-list">Nothing matches. Try "new", a chat title, or a mode name.</div>';
+  Array.prototype.forEach.call($('paletteList').querySelectorAll('[data-pal]'), function(b){
+    b.onclick=function(){ runPalette(Number(b.getAttribute('data-pal'))); };
+  });
+}
+function runPalette(idx){
+  var item=paletteItems[idx]; if(!item) return;
+  closePalette(); item.run();
+}
+function openPalette(){ $('paletteOverlay').classList.add('open'); $('paletteInput').value=''; paletteSel=0; renderPalette(); setTimeout(function(){$('paletteInput').focus();},30); }
+function closePalette(){ $('paletteOverlay').classList.remove('open'); }
+$('paletteOverlay').addEventListener('click', function(e){ if(e.target===this) closePalette(); });
+$('paletteInput').addEventListener('input', function(){ paletteSel=0; renderPalette(); });
+$('paletteInput').addEventListener('keydown', function(e){
+  if(e.key==='ArrowDown'){ e.preventDefault(); paletteSel=Math.min(paletteSel+1,paletteItems.length-1); renderPalette(); }
+  if(e.key==='ArrowUp'){ e.preventDefault(); paletteSel=Math.max(paletteSel-1,0); renderPalette(); }
+  if(e.key==='Enter'){ e.preventDefault(); runPalette(paletteSel); }
+});
+
+/* ================= Export / import / print ================= */
+function download(name, content, type){
+  var blob=new Blob([content],{type:type||'text/plain;charset=utf-8'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400);
+}
+function chatToMd(chat){
+  var lines=['# '+chat.title,'',
+    '- Exported from LocalMind AI on '+new Date().toLocaleString(),
+    '- Folder: '+chat.folder+(chat.tags.length?' · Tags: '+chat.tags.join(', '):''),
+    '- Mode: '+modeById(chat.mode||'general').name,''];
+  chat.messages.forEach(function(m){
+    if(m.role==='user'){ lines.push('## You',''); if(m.docName) lines.push('_Attached: '+m.docName+'_',''); lines.push(m.content,''); }
+    else { var model=modelById(m.model||chat.model); lines.push('## LocalMind AI ('+model.name+' · '+model.provider+(m.demo?' · demo reply':'')+')','',m.content,''); }
+  });
+  return lines.join('\n');
+}
+function exportChatMd(){
+  var chat=activeChat();
+  if(!chat || !chat.messages.length){ toast('Nothing to export yet — send a message first'); return; }
+  download(chat.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.md', chatToMd(chat), 'text/markdown;charset=utf-8');
+  toast('Chat exported as Markdown');
+}
+function exportWorkspace(){
+  var data={app:'LocalMind AI', version:1, exportedAt:new Date().toISOString(),
+    chats:state.chats, folders:state.folders, prompts:state.prompts, memory:state.memory,
+    settings:{modelId:state.modelId, modeId:state.modeId, temperature:state.temperature,
+      defaultModelId:state.defaultModelId, defaultModeId:state.defaultModeId, memoryOn:state.memoryOn, name:state.user.name}};
+  download('localmind-workspace.json', JSON.stringify(data,null,2), 'application/json');
+  toast('Workspace backup downloaded');
+}
+function importWorkspace(file){
+  file.text().then(function(text){
+    try{
+      var data=JSON.parse(text);
+      if(!data || !Array.isArray(data.chats)) throw new Error('bad file');
+      state.chats=data.chats;
+      state.chats.forEach(function(c){ c.backend=false; c.loaded=true; });
+      if(Array.isArray(data.folders)&&data.folders.length) state.folders=data.folders;
+      if(Array.isArray(data.prompts)) state.prompts=data.prompts;
+      if(Array.isArray(data.memory)) state.memory=data.memory;
+      if(data.settings){
+        if(data.settings.defaultModelId) state.defaultModelId=data.settings.defaultModelId;
+        if(data.settings.defaultModeId) state.defaultModeId=data.settings.defaultModeId;
+        if(typeof data.settings.memoryOn==='boolean') state.memoryOn=data.settings.memoryOn;
+        if(data.settings.name){ state.user.name=data.settings.name;
+          $('userName').textContent=state.user.name; $('userAvatar').textContent=state.user.name.charAt(0).toUpperCase(); }
+      }
+      state.activeId=state.chats.length?state.chats[0].id:null;
+      if(!state.activeId) newChat(true);
+      renderFolders(); renderChatList(); renderThread(); renderPanel(); updateMeter();
+      toast('Backup imported: '+state.chats.length+' chats');
+    }catch(e){ toast('That file is not a LocalMind workspace backup'); }
+  });
+}
+function printView(){
+  var chat=activeChat();
+  if(!chat || !chat.messages.length){ toast('Nothing to show yet — send a message first'); return; }
+  var html='<div class="print-sheet"><h1>'+esc(chat.title)+'</h1>'
+    + '<div class="p-meta">LocalMind AI · '+esc(modeById(chat.mode||'general').name)+' mode · '+new Date().toLocaleString()+'</div>'
+    + chat.messages.map(function(m){
+        var who=m.role==='user'?'You':'LocalMind AI'+(m.demo?' (demo reply)':'');
+        return '<div class="p-msg"><b>'+esc(who)+'</b><p>'+esc(m.content)+'</p></div>';
+      }).join('')+'</div>'
+    + '<p class="note" style="margin-top:14px">Use your browser or device print command to print or save this view as PDF.</p>';
+  openModal({title:'Clean reading view', html:html, wide:true, cancelLabel:'Close',
+    confirm:'Download Markdown instead', onConfirm:function(){ exportChatMd(); }});
+}
+
+/* ================= Voice ================= */
+var recognition=null, recording=false;
+function toggleDictation(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ toast('Voice dictation is not supported in this browser — typing still works'); return; }
+  if(recording && recognition){ recognition.stop(); return; }
+  recognition=new SR();
+  recognition.lang='en-IN'; recognition.interimResults=true;
+  var base=$('input').value;
+  recognition.onresult=function(e){
+    var text='';
+    for(var i=0;i<e.results.length;i++) text+=e.results[i][0].transcript;
+    $('input').value=(base?base+' ':'')+text; autoGrow(); updateMeter();
+  };
+  recognition.onend=function(){ recording=false; $('micBtn').classList.remove('recording'); };
+  recognition.onerror=function(){ recording=false; $('micBtn').classList.remove('recording'); toast('Dictation stopped — check microphone permission'); };
+  recording=true; $('micBtn').classList.add('recording');
+  toast('Listening… tap the mic again to stop');
+  recognition.start();
+}
+</script>
+<script>
+/* ================= Theme, sidebar, gate, wiring ================= */
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  $('themeBtn').innerHTML=ic(t==='dark'?'sun':'moon');
+  $('themeBtn').title=t==='dark'?'Switch to light theme':'Switch to dark theme';
+}
+function toggleTheme(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  setTheme(cur==='dark'?'light':'dark');
+}
+function closeSidebarMobile(){
+  $('sidebar').classList.remove('open'); $('scrim').classList.remove('show');
+}
+function renderOnboard(){
+  var el=$('onboard');
+  if(state.onboardDismissed){ el.className=''; el.innerHTML=''; return; }
+  el.className='show';
+  el.innerHTML='<b>Quick start</b>'
+    + '<span class="step"><i>1</i>Pick a model — cloud or local, labelled</span>'
+    + '<span class="step"><i>2</i>Choose a mode or attach a document</span>'
+    + '<span class="step"><i>3</i>Press <span class="kbd">Ctrl K</span> for everything else</span>'
+    + '<button id="onboardDismiss" type="button">Got it</button>';
+  $('onboardDismiss').onclick=function(){ state.onboardDismissed=true; renderOnboard(); $('input').focus(); };
+}
+function enterApp(name, role){
+  state.user={name:(name||'').trim(), role:role};
+  $('gate').classList.add('hidden');
+  $('app').classList.add('open');
+  $('userName').textContent=state.user.name||'Guest';
+  $('userRole').textContent=role==='demo'?'Recruiter demo · sandboxed':'Workspace · demo engine';
+  $('userAvatar').textContent=(state.user.name?state.user.name.trim().charAt(0).toUpperCase():'G');
+  if(!state.chats.length) seedChats();
+  renderFolders(); renderChatList(); renderThread(); renderModelBtn(); setWebSearch(state.webSearch); updateMeter(); renderOnboard();
+  setTimeout(function(){ $('input').focus(); },60);
+  toast(role==='demo'?'Sandboxed demo — replies are simulated, nothing is sent anywhere':'Welcome'+(state.user.name?', '+state.user.name.split(' ')[0]:''));
+}
+function enterSandboxDemo(){
+  state.useBackend=false; state.isDemoSession=false; state.liveModels=false;
+  state.ollamaOnline=null; state.hasGroqKey=null;
+  MODELS=DEMO_MODELS.slice();
+  if(!MODELS.some(function(m){return m.id===state.modelId;})) state.modelId=MODELS[0].id;
+  if(!MODELS.some(function(m){return m.id===state.defaultModelId;})) state.defaultModelId=MODELS[0].id;
+  state.chats=[]; state.folderFilter='All'; state.query=''; $('searchInput').value='';
+  seedChats();
+  enterApp('', 'demo');
+}
+function enterLive(isDemo){
+  state.useBackend=true; state.isDemoSession=!!isDemo;
+  state.user={name:isDemo?'':'Balaji', role:isDemo?'demo':'workspace'};
+  $('gate').classList.add('hidden');
+  $('app').classList.add('open');
+  $('userName').textContent=state.user.name||'Guest';
+  $('userRole').textContent=isDemo?'Recruiter demo · backend session':'Workspace · live backend';
+  $('userAvatar').textContent=state.user.name?'B':'G';
+  state.folderFilter='All'; state.query=''; $('searchInput').value='';
+  renderOnboard(); setWebSearch(state.webSearch);
+  toast(isDemo?'Demo session started — replies come from the backend':'Unlocked — connected to your backend');
+  return loadBackendModels().catch(function(){ return false; })
+    .then(function(){
+      return loadBackendConversations().catch(function(err){
+        if(handleAuthExpiry(err)) return 0;
+        state.chats=[]; state.activeId=null;
+        toast('Signed in, but conversations could not load ('+err.message+')');
+        return 0;
+      });
+    })
+    .then(function(){
+      if(!state.useBackend) return; /* locked/expired meanwhile */
+      var chat=activeChat();
+      if(chat&&chat.model&&MODELS.some(function(m){return m.id===chat.model;})) state.modelId=chat.model;
+      if(!chat){ newChat(true); }
+      renderFolders(); renderChatList(); renderThread(); renderModelBtn(); updateMeter();
+      chat=activeChat();
+      if(chat&&chat.backend&&!chat.loaded) loadBackendMessages(chat);
+      setTimeout(function(){ $('input').focus(); },60);
+    });
+}
+function lockToGate(msg){
+  state.useBackend=false; state.isDemoSession=false; state.liveModels=false;
+  state.chats=[]; state.activeId=null; state.attachments=[]; state.editingId=null;
+  if(state.abortStream){ try{ state.abortStream.abort(); }catch(e){} state.abortStream=null; }
+  $('input').value=''; renderAttach();
+  $('app').classList.remove('open'); $('gate').classList.remove('hidden');
+  closePanel(); closeSidebarMobile(); toggleModelMenu(false);
+  $('passwordInput').value='';
+  $('gateSub').textContent=state.backendAvailable
+    ? 'Backend live on this origin. Unlock with your master password, or try the recruiter demo.'
+    : 'No backend reachable from this page, so the recruiter demo runs sandboxed in this tab with simulated replies.';
+  if(msg) toast(msg);
+  setTimeout(function(){ $('passwordInput').focus(); },60);
+}
+function showGateError(msg){
+  var el=$('gateError');
+  el.textContent=msg||'';
+  el.classList.toggle('show', !!msg);
+}
+function probeBackend(){
+  readStoredToken();
+  apiFetch('/api/auth/status',{timeout:8000}).then(function(data){
+    if(!data||(typeof data.authenticated!=='boolean'&&typeof data.isSetup!=='boolean')){
+      throw new Error('unexpected status response');
+    }
+    state.backendAvailable=true;
+    if(data.authenticated&&state.authToken){
+      $('gateSub').textContent='Signed in — opening your workspace…';
+      enterLive(!!data.isDemo);
+    } else if(data.isSetup===false){
+      $('gateSub').textContent='Backend reachable, but workspace setup is not complete yet. The recruiter demo may still work.';
+    } else {
+      $('gateSub').textContent='Backend live on this origin. Unlock with your master password, or try the recruiter demo.';
+    }
+  }).catch(function(err){
+    state.backendAvailable=false;
+    if(err&&err.status===401) storeToken(null,false);
+    $('gateSub').textContent='No backend reachable from this page, so the recruiter demo runs sandboxed in this tab with simulated replies. Unlock retries the backend.';
+  });
+}
+function paintStaticIcons(){
+  $('newChatBtn').innerHTML=ic('plus')+'New chat<span class="kbd">Ctrl Shift O</span>';
+  var navIcons={prompts:'book',memory:'brain',settings:'sliders'};
+  var navLabels={prompts:'Prompt library',memory:'Memory notes',settings:'Settings & usage'};
+  Array.prototype.forEach.call(document.querySelectorAll('.panel-link'), function(b){
+    var tab=b.getAttribute('data-panel');
+    b.innerHTML=ic(navIcons[tab])+navLabels[tab];
+    b.onclick=function(){ openPanel(tab); closeSidebarMobile(); };
+  });
+  $('paletteBtn').innerHTML=ic('command')+'Command palette<span class="kbd">Ctrl K</span>';
+  $('portfolioLink').innerHTML=ic('external')+'Balaji OS portfolio';
+  $('lockBtn').innerHTML=ic('lock');
+  $('menuBtn').innerHTML=ic('menu');
+  $('exportBtn').innerHTML=ic('download');
+  $('printBtn').innerHTML=ic('printer');
+  $('panelBtn').innerHTML=ic('panel');
+  $('panelClose').innerHTML=ic('x');
+  $('searchInChatBtn').innerHTML=ic('search');
+  $('chatSearchClose').innerHTML=ic('x');
+  $('attachBtn').innerHTML=ic('clip');
+  $('micBtn').innerHTML=ic('mic');
+  $('modeBtn').innerHTML=ic('spark');
+  $('sendBtn').innerHTML=ic('send');
+}
+function init(){
+  paintStaticIcons();
+  var prefersDark=window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  setTheme(prefersDark?'dark':'light');
+  seedChats();
+
+  $('gateForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var pw=$('passwordInput').value;
+    if(!pw){ showGateError('Enter your workspace password first.'); return; }
+    showGateError('');
+    var btn=$('unlockBtn'); btn.disabled=true; btn.textContent='Unlocking…';
+    storeToken(null,false);
+    apiFetch('/api/auth/login',{method:'POST',body:{password:pw},timeout:20000})
+      .then(function(data){
+        if(!data||!data.token) throw new Error((data&&data.error)||'login did not return a session token');
+        $('passwordInput').value='';
+        storeToken(data.token, !!data.isDemo);
+        state.backendAvailable=true;
+        return enterLive(!!data.isDemo);
+      })
+      .catch(function(err){
+        showGateError(err.status===401||err.status===403
+          ? 'Incorrect password — try again, or use the recruiter demo.'
+          : 'Could not unlock ('+err.message+'). If the backend is unreachable, the sandboxed demo still works.');
+      })
+      .then(function(){ btn.disabled=false; btn.textContent='Unlock workspace'; });
+  });
+  $('demoBtn').onclick=function(){
+    var btn=$('demoBtn'); btn.disabled=true; btn.textContent='Starting demo…';
+    showGateError('');
+    storeToken(null,false);
+    apiFetch('/api/auth/demo',{method:'POST',body:{},timeout:20000})
+      .then(function(data){
+        if(!data||!data.token) throw new Error((data&&data.error)||'demo did not return a session token');
+        storeToken(data.token, true);
+        state.backendAvailable=true;
+        return enterLive(true);
+      })
+      .catch(function(err){
+        enterSandboxDemo();
+        toast('Backend demo unavailable ('+err.message+') — sandbox demo instead, replies are simulated');
+      })
+      .then(function(){ btn.disabled=false; btn.textContent='Try the recruiter demo'; });
+  };
+  $('lockBtn').onclick=function(){
+    if(state.useBackend&&state.authToken){
+      apiFetch('/api/auth/logout',{method:'POST',body:{},timeout:5000}).catch(function(){});
+      storeToken(null,false);
+      lockToGate('Locked — signed out of the backend');
+    } else {
+      storeToken(null,false);
+      lockToGate('Back at the entry screen');
+    }
+  };
+  $('themeBtn').onclick=toggleTheme;
+  $('newChatBtn').onclick=function(){ newChat(); };
+  $('searchInput').addEventListener('input', function(){ state.query=this.value; renderChatList(); });
+  $('menuBtn').onclick=function(){ $('sidebar').classList.add('open'); $('scrim').classList.add('show'); };
+  $('scrim').onclick=closeSidebarMobile;
+  $('modelBtn').onclick=function(e){ e.stopPropagation(); toggleModelMenu(); };
+  document.addEventListener('click', function(e){
+    if(!$('modelMenu').contains(e.target) && e.target!==$('modelBtn')) toggleModelMenu(false);
+  });
+  $('webToggle').onclick=function(){ setWebSearch(!state.webSearch); };
+  $('exportBtn').onclick=exportChatMd;
+  $('printBtn').onclick=printView;
+  $('panelBtn').onclick=function(){ $('panel').classList.contains('open')?closePanel():openPanel(state.panelTab); };
+  $('panelClose').onclick=closePanel;
+  Array.prototype.forEach.call($('panelTabs').querySelectorAll('button'), function(b){
+    b.onclick=function(){ state.panelTab=b.getAttribute('data-tab'); renderPanel(); };
+  });
+  $('paletteBtn').onclick=function(){ closeSidebarMobile(); openPalette(); };
+  $('modeBtn').onclick=function(){ openPanel('modes'); };
+  $('searchInChatBtn').onclick=function(){ state.chatSearch.open?closeChatSearch():openChatSearch(); };
+  $('chatSearchClose').onclick=closeChatSearch;
+  $('chatSearchPrev').onclick=function(){ stepChatSearch(-1); };
+  $('chatSearchNext').onclick=function(){ stepChatSearch(1); };
+  $('chatSearchInput').addEventListener('input', function(){
+    state.chatSearch.q=this.value; state.chatSearch.idx=0; renderThread(); });
+  $('chatSearchInput').addEventListener('keydown', function(e){
+    if(e.key==='Enter'){ e.preventDefault(); stepChatSearch(e.shiftKey?-1:1); }
+    if(e.key==='Escape'){ e.preventDefault(); closeChatSearch(); $('input').focus(); }
+  });
+  $('micBtn').onclick=toggleDictation;
+  $('attachBtn').onclick=function(){ $('fileInput').click(); };
+  $('fileInput').addEventListener('change', function(){
+    var files=Array.prototype.slice.call(this.files||[]); this.value='';
+    if(!files.length) return;
+    var pending=files.length, added=0;
+    files.forEach(function(file){
+      if(file.size>2*1024*1024){ toast(file.name+' is over 2 MB — attach a smaller text file'); if(--pending===0) afterAttach(added); return; }
+      file.text().then(function(text){
+        if(text.indexOf('\u0000')>=0){ toast(file.name+' does not look like a text file'); }
+        else { state.attachments.push({name:file.name, text:text.slice(0,120000)}); state.docsAttached++; added++; }
+        if(--pending===0) afterAttach(added);
+      }).catch(function(){ toast('Could not read '+file.name+' as text'); if(--pending===0) afterAttach(added); });
+    });
+    function afterAttach(n){
+      renderAttach(); updateMeter();
+      if(n){ toast('Attached '+n+' file'+(n===1?'':'s')+' — ask a question about '+(n===1?'it':'them'));
+        if(!$('input').value.trim()){ $('input').value='Summarise the attached document and list its key decisions.'; autoGrow(); updateMeter(); } }
+      $('input').focus();
+    }
+  });
+  $('cancelEdit').onclick=function(){ cancelEdit(); $('input').value=''; autoGrow(); updateMeter(); };
+  $('sendBtn').onclick=function(){
+    if(state.streaming){ stopStreaming(); return; }
+    sendMessage();
+  };
+  var input=$('input');
+  input.addEventListener('input', function(){ autoGrow(); updateMeter(); });
+  input.addEventListener('keydown', function(e){
+    if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); if(!state.streaming) sendMessage(); }
+  });
+  document.addEventListener('keydown', function(e){
+    var mod=e.ctrlKey||e.metaKey;
+    if(mod && e.key.toLowerCase()==='k'){ e.preventDefault(); $('paletteOverlay').classList.contains('open')?closePalette():openPalette(); }
+    if(mod && e.shiftKey && e.key.toLowerCase()==='o'){ e.preventDefault(); if($('app').classList.contains('open')) newChat(); }
+    if(mod && e.key==='.'){ e.preventDefault(); $('panel').classList.contains('open')?closePanel():openPanel(state.panelTab); }
+    if(mod && e.key.toLowerCase()==='f' && $('app').classList.contains('open')){ e.preventDefault(); openChatSearch(); }
+    if(mod && e.key==='/'){ e.preventDefault(); openShortcuts(); }
+    if(e.key==='?' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && $('app').classList.contains('open')){ e.preventDefault(); openShortcuts(); }
+    if(e.key==='Escape'){
+      if(state.streaming){ stopStreaming(); return; }
+      if(state.chatSearch.open){ closeChatSearch(); return; }
+      closePalette(); closeModal(); closePanel(); toggleModelMenu(false); closeSidebarMobile();
+    }
+  });
+  window.addEventListener('resize', function(){ toggleModelMenu(false); });
+  probeBackend();
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
