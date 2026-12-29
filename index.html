@@ -1,14 +1,17 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="porcelain">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYjZlNjMiLz4KICA8ZyBzdHJva2U9IiNlYWZmZmIiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPgogICAgPHBhdGggZD0iTTIyIDE0djZNMzIgMTR2Nk00MiAxNHY2TTIyIDQ0djZNMzIgNDR2Nk00MiA0NHY2Ii8+CiAgICA8cGF0aCBkPSJNMTQgMjJoNk0xNCAzMmg2TTE0IDQyaDZNNDQgMjJoNk00NCAzMmg2TTQ0IDQyaDYiLz4KICAgIDxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNSIvPgogIDwvZz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI0LjYiIGZpbGw9IiNlYWZmZmIiLz4KICA8Y2lyY2xlIGN4PSIyNS41IiBjeT0iMjUuNSIgcj0iMiIgZmlsbD0iIzdmZTNkMiIvPgogIDxjaXJjbGUgY3g9IjM4LjUiIGN5PSIzOC41IiByPSIyIiBmaWxsPSIjN2ZlM2QyIi8+Cjwvc3ZnPgo=">
-<title>LocalMind AI</title>
+<title>LocalMind</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@401&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#eef1f4; --surface:#ffffff; --surface2:#f4f6f8; --surface3:#e8edf1;
@@ -401,6 +404,165 @@ mark.hl.current{outline:2px solid var(--accent);outline-offset:1px}
   .print-sheet .p-msg{page-break-inside:avoid;border-bottom:1px solid #ddd;padding-bottom:10px}
   a{color:#111;text-decoration:none}
 }
+
+/* ===== LocalMind Minimal (approved 2026-12-29) =====
+   Premium minimal assistant: quiet room, options hidden in menus.
+   Themes: A Porcelain / B Dark glass / C Frost glass (+ Auto).
+   Glass only on floating layers; reading surface stays solid/calm. */
+:root{
+  --bg:#f7f7f5; --surface:#fff; --surface2:#f1f1ee; --surface3:#e7e7e2;
+  --ink:#101214; --ink2:#555b62; --ink3:#8a9097; --line:#e3e4e0; --line2:#d4d6d1;
+  --accent:#2f5cff; --accent-ink:#fff; --accent-soft:#e8eeff;
+  --indigo:#2f5cff; --indigo-soft:#e8eeff; --amber:#9a6206; --amber-soft:#fdf0d7;
+  --danger:#b3261e; --danger-soft:#fdecea; --user-bubble:#101214; --user-ink:#f7f7f5;
+  --local:#1d8a5f; --glass:rgba(255,255,255,.82); --glass-edge:rgba(16,18,20,.09);
+  --spec:rgba(255,255,255,.9); --wash:none;
+  --shadow:0 24px 60px rgba(16,18,20,.14); --shadow-sm:0 10px 34px rgba(16,18,20,.09);
+  --radius:14px;
+}
+html[data-theme="darkglass"]{
+  --bg:#0d0e12; --surface:#15171d; --surface2:#1b1e26; --surface3:#232733;
+  --ink:#f4f5f7; --ink2:#b9bec9; --ink3:#878e9c; --line:#262a35; --line2:#333949;
+  --accent:#5c8cff; --accent-ink:#fff; --accent-soft:rgba(92,140,255,.16);
+  --indigo:#8fb0ff; --indigo-soft:rgba(92,140,255,.16); --amber:#f2c063; --amber-soft:#3a2d10;
+  --danger:#ff9d97; --danger-soft:#3d1a17; --user-bubble:#f4f5f7; --user-ink:#101214;
+  --local:#3ecf8e; --glass:rgba(255,255,255,.07); --glass-edge:rgba(255,255,255,.14);
+  --spec:rgba(255,255,255,.35);
+  --wash:radial-gradient(720px 460px at 12% -6%,rgba(47,92,255,.28),transparent 62%),radial-gradient(680px 520px at 96% 108%,rgba(20,140,120,.22),transparent 62%),radial-gradient(520px 380px at 88% -10%,rgba(120,80,255,.15),transparent 60%);
+  --shadow:0 24px 60px rgba(0,0,0,.55); --shadow-sm:0 10px 34px rgba(0,0,0,.45);
+}
+html[data-theme="frost"]{
+  --bg:#eef1f3; --surface:rgba(255,255,255,.78); --surface2:rgba(255,255,255,.55); --surface3:rgba(255,255,255,.7);
+  --ink:#121418; --ink2:#4d5560; --ink3:#7d8794; --line:rgba(18,20,24,.10); --line2:rgba(18,20,24,.16);
+  --accent:#2f5cff; --accent-ink:#fff; --accent-soft:rgba(47,92,255,.12);
+  --indigo:#2f5cff; --indigo-soft:rgba(47,92,255,.12); --amber:#9a6206; --amber-soft:rgba(253,240,215,.8);
+  --danger:#b3261e; --danger-soft:rgba(253,236,234,.85); --user-bubble:#121418; --user-ink:#f7f7f5;
+  --local:#1d8a5f; --glass:rgba(255,255,255,.62); --glass-edge:rgba(255,255,255,.75);
+  --spec:rgba(255,255,255,.95);
+  --wash:radial-gradient(760px 500px at 6% -8%,rgba(150,190,255,.55),transparent 62%),radial-gradient(720px 540px at 98% 110%,rgba(255,205,170,.5),transparent 62%),radial-gradient(560px 420px at 92% -12%,rgba(190,230,205,.5),transparent 60%);
+  --shadow:0 24px 60px rgba(30,45,70,.16); --shadow-sm:0 10px 34px rgba(30,45,70,.12);
+}
+body{font-family:"General Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15.5px;line-height:1.65;background:var(--bg);background-image:var(--wash);background-attachment:fixed;transition:background-color .25s,color .25s}
+.mono,.kbd,#chatSearchCount,.meter{font-family:"IBM Plex Mono",ui-monospace,monospace}
+a{color:var(--accent)}
+.dot.cloud{background:var(--accent)} .dot.local{background:var(--local)}
+.badge.cloud{background:var(--indigo-soft);color:var(--indigo)}
+.badge.local{background:transparent;color:var(--local)}
+.badge{border-radius:6px;font-weight:500}
+.status-dot.live{background:var(--local)}
+.btn{border-radius:10px;font-weight:500}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.soft{background:var(--accent-soft);color:var(--accent)}
+.chip.on{background:var(--accent-soft);color:var(--accent)}
+/* Gate: quiet, centred, no provider cards */
+#gate{grid-template-columns:1fr;place-items:center;padding:32px 18px}
+.gate-left{border:none;background:transparent;align-items:center;text-align:center;padding:10px 0 0;gap:18px}
+.gate-hero h1{font-family:"Zodiak",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0;max-width:22ch;margin-inline:auto}
+.gate-hero p{margin-inline:auto}
+.provider-row,.gate-foot{display:none}
+.brand{font-weight:600;letter-spacing:-.01em}
+.brand-mark{display:none}
+.brand::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);align-self:center}
+.brand small{display:none}
+.gate-right{padding:14px 0 40px;width:100%}
+.gate-card{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--glass-edge);box-shadow:var(--shadow-sm),inset 0 1px 0 var(--spec);border-radius:18px}
+/* App: single column, sidebar is a hidden drawer (history) */
+#app.open{display:block}
+#main{height:100dvh;background:transparent}
+#sidebar{position:fixed;top:0;bottom:0;left:0;width:min(320px,90vw);display:none;z-index:65;background:var(--glass);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border-right:1px solid var(--glass-edge);box-shadow:var(--shadow)}
+#sidebar.open{display:flex;animation:slideInLeft .2s ease}
+#scrim{display:block;position:fixed;inset:0;background:rgba(10,12,16,.42);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+#scrim.show{opacity:1;pointer-events:auto}
+.chat-item.active{background:var(--accent-soft)}
+.chat-item .t{font-weight:500}
+.new-chat{background:var(--ink);color:var(--bg)}
+/* Top bar: wordmark, New, ··· only */
+#topbar{background:transparent;border-bottom:none;padding:16px 22px 4px;flex-wrap:nowrap;max-width:1080px;margin:0 auto;width:100%}
+#menuBtn,#engineBadge,#searchInChatBtn,#exportBtn,#printBtn,#panelBtn{display:none!important}
+.lm-brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;letter-spacing:-.01em;color:var(--ink)}
+.lm-brand i{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.lm-top-btn{font-weight:500;font-size:14.5px;color:var(--ink2);padding:9px 12px;border-radius:9px;min-height:42px}
+.lm-top-btn:hover{background:var(--surface2);color:var(--ink)}
+.lm-dots{font-size:20px;letter-spacing:2px;line-height:1;padding:9px 10px}
+#onboard{display:none!important}
+#chatSearchBar{background:transparent;border-bottom:none;max-width:760px;margin:0 auto;width:100%}
+/* Thread */
+.thread{max-width:760px;padding:26px 22px 20px}
+.welcome{padding:9vh 0 8px}
+.lm-meta{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:0 0 18px}
+.welcome h1{font-family:"Zodiak",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1.12;letter-spacing:0;margin:0 0 14px}
+.welcome p{color:var(--ink2);font-size:16px;max-width:52ch}
+.lm-continue{margin-top:44px}
+.lm-continue h2{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin:0 0 6px}
+.lm-row{display:flex;align-items:baseline;gap:16px;width:100%;text-align:left;padding:15px 2px;border-top:1px solid var(--line);font-size:15.5px;color:var(--ink)}
+.lm-row:last-child{border-bottom:1px solid var(--line)}
+.lm-row:hover{color:var(--accent)}
+.lm-row span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lm-row time{font-size:13px;color:var(--ink3);flex:none}
+.lm-quiet{margin-top:18px;font-size:14px;color:var(--ink2);font-weight:500;padding:8px 2px}
+.lm-quiet:hover{color:var(--accent)}
+.msg{gap:0;margin-bottom:30px}
+.msg .m-av{display:none}
+.msg .meta{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink3);margin-bottom:7px}
+.msg .meta b{display:none}
+.bubble{border-radius:16px 16px 5px 16px;padding:11px 16px}
+.md{line-height:1.68}
+.md code{font-family:"IBM Plex Mono",monospace}
+.msg-actions{opacity:0;transition:opacity .15s}
+.msg:hover .msg-actions,.msg:focus-within .msg-actions{opacity:1}
+@media (hover:none){.msg-actions{opacity:.75}}
+/* Composer: floating glass, carries model/mode/web state */
+#composerWrap{background:transparent;padding:10px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.composer{max-width:760px;background:var(--glass);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--glass-edge);border-radius:20px;box-shadow:var(--shadow-sm),inset 0 1px 0 var(--spec);padding:12px 12px 9px}
+.composer:focus-within{border-color:var(--accent)}
+#input{font-size:16px;padding:7px 9px}
+.composer-bar{gap:2px;flex-wrap:wrap}
+.model-btn{border:none;background:transparent;padding:7px 9px;min-height:40px;border-radius:9px}
+.model-btn:hover{background:var(--surface2)}
+.model-btn .mn{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:12.5px}
+.model-btn .mp{display:none}
+.model-btn br{display:none}
+#modeBtn{width:auto;padding:8px 10px;font-weight:500;font-size:13.5px;color:var(--ink2);border-radius:9px;min-height:40px}
+#modeBtn:hover{background:var(--surface2);color:var(--ink)}
+#webToggle{border:none;background:transparent;padding:8px 10px;min-height:40px;font-weight:500}
+#webToggle.on{background:var(--accent-soft);color:var(--accent)}
+#webToggle .sw{display:none}
+#attachBtn{font-size:22px;font-weight:400;color:var(--ink2)}
+.meter{font-size:11px}
+#sendBtn{border-radius:50%;background:var(--accent);color:#fff;width:42px;height:42px}
+#sendBtn.stop{background:var(--danger)}
+.composer-hint{max-width:760px;font-size:12px;margin-top:10px}
+.attach-chip{background:var(--accent-soft);color:var(--accent)}
+/* Menus / panel / modal / palette: glass floating layers */
+#modelMenu,.modal,#panel,.lm-menu{background:var(--glass);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);border:1px solid var(--glass-edge);box-shadow:var(--shadow),inset 0 1px 0 var(--spec)}
+#panel{border-left:1px solid var(--glass-edge)}
+.panel-tabs button.on{background:var(--accent-soft);color:var(--accent)}
+.mode-card.on{border-color:var(--accent);background:var(--accent-soft)}
+.model-opt.on{background:var(--accent-soft)}
+.cap.priv{background:transparent;color:var(--local)}
+.lm-menu{position:fixed;z-index:75;border-radius:16px;padding:7px;width:min(300px,94vw);display:none;max-height:82dvh;overflow-y:auto}
+.lm-menu.open{display:block;animation:lmPop .16s ease;transform-origin:top right}
+@keyframes lmPop{from{opacity:0;transform:translateY(-5px) scale(.985)}to{opacity:1;transform:none}}
+.lm-menu .mm-label{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);padding:10px 11px 4px}
+.lm-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 11px;border-radius:10px;font-size:14.5px;color:var(--ink);min-height:44px}
+.lm-item:hover{background:var(--surface2)}
+.lm-item small{margin-left:auto;color:var(--ink3);font-size:12px}
+.lm-item .tick{margin-left:auto;color:var(--accent);font-weight:600}
+.lm-sep{height:1px;background:var(--line);margin:6px 4px}
+@media (prefers-reduced-transparency:reduce){
+  .composer,.gate-card,#sidebar,#modelMenu,.modal,#panel,.lm-menu{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--surface)}
+  html[data-theme="frost"]{--surface:#fff;--surface2:#f1f4f6;--surface3:#e6ebee}
+}
+@media (max-width:900px){
+  #topbar{padding:12px 14px 2px}
+  .thread{padding:18px 16px 14px}
+  .welcome{padding-top:6vh}
+  #composerWrap{padding:8px 10px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .meter{display:none}
+  .model-btn .mn{max-width:118px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  #modeBtn{max-width:118px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
 </style>
 </head>
 <body>
@@ -989,39 +1151,32 @@ function renderThread(){
   var chat = activeChat(), el = $('thread');
   if(!chat || !chat.messages.length){
     var mode = modeById(state.modeId);
+    var recent = state.chats.filter(function(c){ return c.messages && c.messages.length; }).slice(0,3);
+    var model = modelById(state.modelId);
+    var metaBits = [new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})];
+    if(state.useBackend){
+      metaBits.push(state.isDemoSession ? 'Demo session' : 'Live backend');
+      metaBits.push(state.ollamaOnline ? 'Ollama online' : 'Ollama offline');
+    } else metaBits.push('Demo engine · simulated');
     el.innerHTML =
-      '<div class="welcome"><h1>'+greeting()+'</h1>'
-      + '<p>'+(state.useBackend && state.isDemoSession
-          ? 'You are in a real recruiter demo session on the backend. Replies come from the model you pick above — cloud and local are labelled so you know where each prompt goes.'
-          : state.useBackend
-          ? 'Connected to your backend. Pick a model above, choose how I should help below, and ask anything. Cloud and local models are labelled so you know where each prompt goes.'
-          : state.user.role==='demo'
-          ? 'You are in the sandboxed recruiter demo. Replies come from a demo engine in your browser — attach a text file and those answers use your real document.'
-          : 'Pick a model above, choose how I should help below, and ask anything. Cloud and local models are labelled so you know where each prompt goes.')
+      '<div class="welcome"><p class="lm-meta">'+esc(metaBits.join('  ·  '))+'</p>'
+      + '<h1>What are we working on?</h1>'
+      + '<p>Ask anything. Everything else stays out of the way — '
+      + (model.kind==='local' ? 'this model runs locally, so prompts stay on your machine.' : 'cloud and local models are labelled, so you always know where a prompt goes.')
       + '</p>'
-      + '<div class="mode-strip" role="group" aria-label="Assistant mode">'
-      + MODES.map(function(m){ return '<button class="mode-pill'+(m.id===state.modeId?' on':'')+'" data-mode="'+m.id+'">'+esc(m.name)+'</button>'; }).join('')
-      + '</div>'
-      + '<p style="font-size:13px;color:var(--ink3);margin-top:4px">'+esc(mode.desc)+' Templates for this mode live in the side panel.</p>'
-      + '<div class="starter-grid">'
-      + STARTERS.map(function(s,i){ return '<button class="starter" data-starter="'+i+'"><b>'+esc(s.t)+'</b><span>'+esc(s.s)+'</span></button>'; }).join('')
-      + '</div>'
-      + '<div class="engine-note"><b>'+(state.useBackend?(state.isDemoSession?'Demo session · backend':'Live backend'):'Demo engine')+'.</b> '
-      + (state.useBackend
-          ? 'Messages stream from <span class="mono">/api/chat/stream</span> on this origin and are saved to your conversation history'+(state.isDemoSession?' for this demo session':'')+'.'
-          : 'No backend session, so replies are simulated locally in this tab and labelled as such. Unlock with your password, or start a demo session, when the backend is reachable.')
-      + '</div></div>';
+      + (recent.length
+          ? '<div class="lm-continue"><h2>Continue</h2>'
+            + recent.map(function(c){ return '<button class="lm-row" data-continue="'+c.id+'"><span>'+esc(c.title)+'</span><time>'+esc(timeLabel(c.created))+'</time></button>'; }).join('')
+            + '</div>'
+          : '')
+      + '<button class="lm-quiet" id="lmStarters" type="button">Start from a prompt →</button>'
+      + '</div>';
     $('scroll').scrollTop=0;
-    Array.prototype.forEach.call(el.querySelectorAll('[data-mode]'), function(b){
-      b.onclick=function(){ setMode(b.getAttribute('data-mode')); };
+    Array.prototype.forEach.call(el.querySelectorAll('[data-continue]'), function(b){
+      b.onclick=function(){ selectChat(b.getAttribute('data-continue')); };
     });
-    Array.prototype.forEach.call(el.querySelectorAll('[data-starter]'), function(b){
-      b.onclick=function(){
-        var s=STARTERS[Number(b.getAttribute('data-starter'))];
-        if(s.mode) setMode(s.mode, true);
-        $('input').value=s.p; autoGrow(); updateMeter(); sendMessage();
-      };
-    });
+    var startersBtn = $('lmStarters');
+    if(startersBtn) startersBtn.onclick=function(){ openPanel('prompts'); };
     return;
   }
   el.innerHTML = (chat.branchedFrom ? '<p class="branch-note" style="margin:0 0 16px">Branched from “'+esc(chat.branchedFrom)+'” — the original chat is unchanged.</p>' : '')
@@ -2060,14 +2215,28 @@ function toggleDictation(){
 </script>
 <script>
 /* ================= Theme, sidebar, gate, wiring ================= */
-function setTheme(t){
-  document.documentElement.setAttribute('data-theme', t);
-  $('themeBtn').innerHTML=ic(t==='dark'?'sun':'moon');
-  $('themeBtn').title=t==='dark'?'Switch to light theme':'Switch to dark theme';
+var APPEARANCE_KEY='localmind_appearance';
+function appearancePref(){
+  try{ return localStorage.getItem(APPEARANCE_KEY)||'auto'; }catch(e){ return 'auto'; }
+}
+function resolveAppearance(pref){
+  if(pref==='porcelain'||pref==='darkglass'||pref==='frost') return pref;
+  return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'darkglass' : 'porcelain';
+}
+function setTheme(pref){
+  var resolved=resolveAppearance(pref);
+  document.documentElement.setAttribute('data-theme', resolved);
+  document.documentElement.setAttribute('data-appearance', pref);
+  try{ localStorage.setItem(APPEARANCE_KEY, pref); }catch(e){}
+  var btn=$('themeBtn');
+  if(btn){ btn.innerHTML=ic(resolved==='darkglass'?'sun':'moon');
+    btn.title='Appearance: '+pref+' — tap to cycle'; }
 }
 function toggleTheme(){
-  var cur=document.documentElement.getAttribute('data-theme');
-  setTheme(cur==='dark'?'light':'dark');
+  var order=['auto','porcelain','darkglass','frost'];
+  var cur=appearancePref();
+  setTheme(order[(order.indexOf(cur)+1)%order.length]);
+  toast('Appearance: '+appearancePref());
 }
 function closeSidebarMobile(){
   $('sidebar').classList.remove('open'); $('scrim').classList.remove('show');
@@ -2202,8 +2371,13 @@ function paintStaticIcons(){
 }
 function init(){
   paintStaticIcons();
-  var prefersDark=window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  setTheme(prefersDark?'dark':'light');
+  setTheme(appearancePref());
+  if(window.matchMedia){
+    var mq=window.matchMedia('(prefers-color-scheme: dark)');
+    var onScheme=function(){ if(appearancePref()==='auto') setTheme('auto'); };
+    if(mq.addEventListener) mq.addEventListener('change', onScheme);
+    else if(mq.addListener) mq.addListener(onScheme);
+  }
   seedChats();
 
   $('gateForm').addEventListener('submit', function(e){
@@ -2333,6 +2507,106 @@ function init(){
   probeBackend();
 }
 document.addEventListener('DOMContentLoaded', init);
+</script>
+
+<script>
+/* ===== LocalMind Minimal chrome =====
+   Surface stays quiet; every existing control remains reachable
+   through ··· / + / model / mode, proxying the original buttons. */
+document.addEventListener('DOMContentLoaded', function(){
+  var topbar=$('topbar');
+  var brand=document.createElement('span');
+  brand.className='lm-brand'; brand.innerHTML='LocalMind<i aria-hidden="true"></i>';
+  topbar.insertBefore(brand, topbar.firstChild);
+  var spacer=topbar.querySelector('.top-spacer');
+  var newBtn=document.createElement('button');
+  newBtn.className='lm-top-btn'; newBtn.type='button'; newBtn.textContent='New';
+  newBtn.setAttribute('aria-label','New chat');
+  newBtn.onclick=function(){ newChat(); };
+  topbar.insertBefore(newBtn, spacer.nextSibling);
+  var dots=document.createElement('button');
+  dots.className='lm-top-btn lm-dots'; dots.type='button'; dots.textContent='···';
+  dots.setAttribute('aria-label','More options'); dots.setAttribute('aria-haspopup','true');
+  dots.setAttribute('aria-expanded','false');
+  topbar.appendChild(dots);
+
+  var menu=document.createElement('div');
+  menu.className='lm-menu'; menu.id='lmMenu'; menu.setAttribute('role','menu');
+  menu.setAttribute('aria-label','More options');
+  document.body.appendChild(menu);
+
+  function item(label, hint, fn){
+    return {label:label, hint:hint||'', fn:fn};
+  }
+  function renderMenu(){
+    var pref=appearancePref();
+    var appearances=[['auto','Auto','Porcelain day · Dark glass night'],
+      ['porcelain','Porcelain',''],['darkglass','Dark glass',''],['frost','Frost glass','']];
+    var html='<div class="mm-label">Appearance</div>'
+      + appearances.map(function(a){
+          return '<button class="lm-item" data-appearance="'+a[0]+'" role="menuitemradio" aria-checked="'+(pref===a[0])+'">'
+            + a[1] + (a[2] ? '<small>'+a[2]+'</small>' : '')
+            + (pref===a[0] ? '<span class="tick">✓</span>' : '') + '</button>';
+        }).join('')
+      + '<div class="lm-sep"></div>';
+    var actions=[
+      item('History & search','',function(){ $('sidebar').classList.add('open'); $('scrim').classList.add('show'); setTimeout(function(){ $('searchInput').focus(); },60); }),
+      item('Command palette','Ctrl K',function(){ openPalette(); }),
+      item('Modes','',function(){ openPanel('modes'); }),
+      item('Prompt library','',function(){ openPanel('prompts'); }),
+      item('Memory','',function(){ openPanel('memory'); }),
+      item('Settings & usage','',function(){ openPanel('settings'); }),
+      item('Search in this chat','Ctrl F',function(){ openChatSearch(); }),
+      item('Export chat (Markdown)','',function(){ exportChatMd(); }),
+      item('Reading view','',function(){ printView(); }),
+      item('Keyboard shortcuts','',function(){ openShortcuts(); }),
+      item('Balaji OS portfolio','',function(){ window.open('https://layyzee.github.io','_blank','noopener'); }),
+      item('Lock workspace','',function(){ $('lockBtn').click(); })
+    ];
+    html += actions.map(function(a,i){
+      return '<button class="lm-item" data-action="'+i+'" role="menuitem">'+a.label
+        + (a.hint ? '<small>'+a.hint+'</small>' : '') + '</button>';
+    }).join('');
+    menu.innerHTML=html;
+    Array.prototype.forEach.call(menu.querySelectorAll('[data-appearance]'), function(b){
+      b.onclick=function(){ setTheme(b.getAttribute('data-appearance')); renderMenu(); };
+    });
+    Array.prototype.forEach.call(menu.querySelectorAll('[data-action]'), function(b){
+      b.onclick=function(){ closeMenu(); actions[Number(b.getAttribute('data-action'))].fn(); };
+    });
+  }
+  function closeMenu(){ menu.classList.remove('open'); dots.setAttribute('aria-expanded','false'); }
+  dots.onclick=function(e){
+    e.stopPropagation();
+    if(menu.classList.contains('open')){ closeMenu(); return; }
+    renderMenu();
+    var r=dots.getBoundingClientRect();
+    menu.style.top=(r.bottom+8)+'px';
+    menu.style.right=Math.max(8, window.innerWidth-r.right)+'px';
+    menu.style.left='auto';
+    menu.classList.add('open');
+    dots.setAttribute('aria-expanded','true');
+  };
+  document.addEventListener('click', function(e){
+    if(!menu.contains(e.target) && e.target!==dots) closeMenu();
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeMenu(); });
+  window.addEventListener('resize', closeMenu);
+
+  /* Composer carries state: + attach, model, mode, web, mic, send */
+  var bar=document.querySelector('.composer-bar');
+  var meter=bar.querySelector('.meter');
+  $('attachBtn').innerHTML='+';
+  $('attachBtn').title='Attach a text document (.txt, .md, .csv, .json)';
+  bar.insertBefore($('modelBtn'), meter);
+  bar.insertBefore($('modeBtn'), meter);
+  bar.insertBefore($('webToggle'), meter);
+  function paintMode(){ $('modeBtn').textContent=modeById(state.modeId).name; }
+  paintMode();
+  var origSetMode=setMode;
+  setMode=function(id, silent){ origSetMode(id, silent); paintMode(); };
+  $('input').placeholder='Message LocalMind…';
+});
 </script>
 </body>
 </html>
